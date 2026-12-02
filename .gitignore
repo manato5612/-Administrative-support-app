@@ -19,3 +19,8 @@ venv/
 # IDE
 .vscode/
 .idea/
+
+# Generated PDFs & instance data
+instance/
+app/static/pdf/generated/*
+!app/static/pdf/generated/.gitkeep

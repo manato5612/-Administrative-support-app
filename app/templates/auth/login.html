@@ -13,6 +13,7 @@
         <h1 class="login-title">メールアドレスとパスワードを<br>入力してください。</h1>
 
         <form class="login-form{% if error %} is-error{% endif %}" action="{{ url_for('auth.login') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="login-form__field">
                 <input
                     class="login-form__input"

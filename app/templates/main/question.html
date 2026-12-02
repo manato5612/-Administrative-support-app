@@ -39,7 +39,7 @@
 {% block scripts %}
 {{ super() }}
 <script>
-    window.QUESTIONS_DATA = {{ questions_json | safe }};
+    window.QUESTIONS_DATA = {{ questions_data | tojson }};
     window.FLOW_KEY = {{ flow_key | tojson }};
 </script>
 <script src="{{ url_for('static', filename='JavaScript/main-question.js') }}"></script>

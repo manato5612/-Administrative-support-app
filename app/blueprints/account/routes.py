@@ -27,15 +27,13 @@ def save_account():
     if not session.get('_account_confirmation_ready'):
         return redirect(url_for('account.new_account'))
 
-    email    = session.get('_account_email', '').strip()
-    password = session.get('_account_password', '').strip()
+    email     = session.get('_account_email', '').strip()
+    pass_hash = session.get('_account_pass_hash', '').strip()
     # 確認画面で変更されたチェック状態を反映
     session['_account_newsletter'] = request.form.get('newsletter') == '1'
 
-    if not email or not password:
+    if not email or not pass_hash:
         return redirect(url_for('account.new_account'))
-
-    pass_hash = generate_password_hash(password)
 
     db = DatabaseManager()
     ok = db.connect()
@@ -62,23 +60,21 @@ def save_account():
     if not new_user_id:
         print(f"[save_account] INSERT失敗: email={email} detail={detail}")
         return _render_account_confirmation_with_error(
-            f'登録中にエラーが発生しました。{detail}'
+            '登録中にエラーが発生しました。しばらくしてから再試行してください。'
         )
 
+    session.pop('_account_pass_hash', None)
+    session.pop('_account_confirmation_ready', None)
     session['user_id'] = new_user_id
     return redirect(url_for('account.new_account_registration_complete'))
 
 
 def _render_account_confirmation_with_error(error_msg):
-    email            = session.get('_account_email', '')
-    password         = session.get('_account_password', '')
-    password_confirm = session.get('_account_password_confirm', '')
-    newsletter       = session.get('_account_newsletter', False)
+    email      = session.get('_account_email', '')
+    newsletter = session.get('_account_newsletter', False)
     return render_template(
         'account/new-account-confirmation.html',
         email=email,
-        password=password,
-        password_confirm=password_confirm,
         newsletter=newsletter,
         error=error_msg,
     )
@@ -86,6 +82,8 @@ def _render_account_confirmation_with_error(error_msg):
 
 @bp.route('/id-verification', methods=['GET', 'POST'])
 def id_verification():
+    if not session.get('user_id'):
+        return redirect(url_for('auth.login'))
     if request.method == 'POST':
         personal_fields = [
             'last_name',
@@ -107,6 +105,8 @@ def id_verification():
 @bp.route('/registration-confirmation', methods=['GET', 'POST'])
 @bp.route('/new-account-registration-confirmation', methods=['GET', 'POST'])
 def new_account_registration_confirmation():
+    if not session.get('user_id'):
+        return redirect(url_for('auth.login'))
     if request.method == 'POST':
         personal_fields = [
             'last_name',
@@ -193,10 +193,6 @@ def new_account_registration_confirmation():
             return _render_confirmation_with_error(
                 'このメールアドレスはすでに登録されています。'
             )
-        print(f"ユーザーID{session['user_id']}")
-        print(f"電話番号{phone_number}")
-        print(f"生年月日{birth_date}")
-        print(f"性別{gender}")
         updated = db.execute_query(
             '''
             UPDATE users 
@@ -220,8 +216,9 @@ def new_account_registration_confirmation():
         db.disconnect()
 
         if not updated:
+            print(f"[new_account_registration_confirmation] UPDATE失敗: user_id={session['user_id']} detail={detail}")
             return _render_confirmation_with_error(
-                f'登録中にエラーが発生しました。もう一度お試しください。{detail}'
+                '登録中にエラーが発生しました。もう一度お試しください。'
             )
 
         # 不要な一時データを削除
@@ -276,37 +273,33 @@ def new_account_personal_id_complete():
 def new_account_confirmation():
     email = None
     password_mask = '•••••••••••'
-    password = ''
-    password_confirm = ''
     newsletter = False
 
     if request.method == 'POST':
-        email = request.form.get('email', '')
-        password = request.form.get('password', '')
-        password_confirm = request.form.get('password_confirm', '')
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '').strip()
+        password_confirm = request.form.get('password_confirm', '').strip()
         newsletter = request.form.get('newsletter') == '1'
+        if not email or not password or password != password_confirm:
+            return redirect(url_for('account.new_account'))
         session['_account_email'] = email
-        session['_account_password'] = password
-        session['_account_password_confirm'] = password_confirm
+        session['_account_pass_hash'] = generate_password_hash(password)
+        session.pop('_account_password', None)
+        session.pop('_account_password_confirm', None)
         session['_account_newsletter'] = newsletter
         session['_account_confirmation_ready'] = True
         # PRGパターン: POST後はGETにリダイレクトして確認画面を表示
         return redirect(url_for('account.new_account_confirmation'))
     else:
         email = session.get('_account_email', '')
-        password = session.get('_account_password', '')
-        password_confirm = session.get('_account_password_confirm', '')
+        pass_hash = session.get('_account_pass_hash', '')
         newsletter = session.get('_account_newsletter', False)
-        if not email or not password:
+        if not email or not pass_hash:
             return redirect(url_for('account.new_account'))
-        if password:
-            password_mask = '•••••••••••'
 
     return render_template(
         'account/new-account-confirmation.html',
         email=email,
-        password=password,
-        password_confirm=password_confirm,
         password_mask=password_mask,
         newsletter=newsletter,
     )

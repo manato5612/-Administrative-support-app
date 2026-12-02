@@ -13,7 +13,6 @@ class DatabaseManager:
         self.db = os.getenv('DB_NAME', 'team5')
         self.connection = None
         self.cursor = None
-        print(self.host, self.user, self.password, self.db)
 
     # db接続
     def connect(self):

@@ -15,9 +15,9 @@ _PDF_TEMPLATE = os.path.join(
     os.path.dirname(__file__), '..', '..', 'static', 'pdf', 'yuusoutennsyutu.pdf'
 )
 
-# 生成済みPDF保存先ディレクトリ
+# 生成済みPDF保存先ディレクトリ（static配下には置かず認可付きルート経由で配信）
 _PDF_GENERATED_DIR = os.path.join(
-    os.path.dirname(__file__), '..', '..', 'static', 'pdf', 'generated'
+    os.path.dirname(__file__), '..', '..', '..', 'instance', 'generated_pdfs'
 )
 
 # flow_key → procedure_id のマッピング
@@ -413,6 +413,7 @@ def roadmap():
 
     save_dir = os.path.abspath(_PDF_GENERATED_DIR)
     selected_document_id = None
+    pdf_basename = None
 
     # ─── 0) doc_id 指定時: その書類を優先取得 ──
     if user_id and requested_doc_id:
@@ -445,15 +446,15 @@ def roadmap():
             if file_basename:
                 candidate_path = os.path.join(save_dir, file_basename)
                 if os.path.exists(candidate_path):
-                    pdf_url = url_for('static', filename=f'pdf/generated/{file_basename}')
+                    pdf_basename = file_basename
 
     # ─── 0.5) pdf_name 指定時: その生成ファイルを優先取得 ──
-    if not pdf_url and user_id and requested_pdf_name:
+    if not pdf_basename and user_id and requested_pdf_name:
         candidate = os.path.basename(requested_pdf_name)
         expected_prefix = f'tensyutsu_{user_id}_'
         candidate_path = os.path.join(save_dir, candidate)
         if candidate.startswith(expected_prefix) and os.path.exists(candidate_path):
-            pdf_url = url_for('static', filename=f'pdf/generated/{candidate}')
+            pdf_basename = candidate
             parts = candidate.replace('.pdf', '').split('_')
             if len(parts) >= 4:
                 try:
@@ -464,7 +465,7 @@ def roadmap():
                 flow_key = _flow_key_from_procedure_id(procedure_id)
 
     # ─── ① user_id + procedure_id が分かっている場合 → 最新ファイルを取得 ──
-    if user_id and procedure_id:
+    if not pdf_basename and user_id and procedure_id:
         try:
             prefix = f'tensyutsu_{user_id}_{procedure_id}_'
             matched = [
@@ -472,13 +473,12 @@ def roadmap():
                 if f.startswith(prefix) and f.endswith('.pdf')
             ]
             if matched:
-                newest = max(matched, key=lambda f: os.path.getmtime(os.path.join(save_dir, f)))
-                pdf_url = url_for('static', filename=f'pdf/generated/{newest}')
+                pdf_basename = max(matched, key=lambda f: os.path.getmtime(os.path.join(save_dir, f)))
         except OSError:
             pass
 
     # ─── ② user_id だけある場合 → generated/ から最新ファイルを取得 ──
-    if not pdf_url and user_id:
+    if not pdf_basename and user_id:
         try:
             prefix = f'tensyutsu_{user_id}_'
             matched = [
@@ -486,39 +486,23 @@ def roadmap():
                 if f.startswith(prefix) and f.endswith('.pdf')
             ]
             if matched:
-                newest = max(matched, key=lambda f: os.path.getmtime(os.path.join(save_dir, f)))
-                pdf_url = url_for('static', filename=f'pdf/generated/{newest}')
-        except OSError:
-            pass
-
-    # ─── ③ 未ログイン or user_id 不明 → generated/ の最新ファイルを使用 ──
-    if not pdf_url:
-        try:
-            pdfs = sorted(
-                [f for f in os.listdir(save_dir) if f.endswith('.pdf')],
-                key=lambda f: os.path.getmtime(os.path.join(save_dir, f)),
-                reverse=True,
-            )
-            if pdfs:
-                pdf_url = url_for('static', filename=f'pdf/generated/{pdfs[0]}')
+                pdf_basename = max(matched, key=lambda f: os.path.getmtime(os.path.join(save_dir, f)))
         except OSError:
             pass
 
     # ファイル名に procedure_id が含まれる場合は補完
-    if user_id and pdf_url and not procedure_id:
-        bn = os.path.basename(pdf_url)
-        parts = bn.replace('.pdf', '').split('_')
+    if user_id and pdf_basename and not procedure_id:
+        parts = pdf_basename.replace('.pdf', '').split('_')
         if len(parts) >= 4 and parts[0] == 'tensyutsu':
             try:
                 procedure_id = int(parts[2])
             except (TypeError, ValueError):
                 pass
 
-    # ─── ④ ロードマップ表示時に documents/tasks を確実に作成 ──
+    # ─── ③ ロードマップ表示時に documents/tasks を確実に作成 ──
     # 画面が見えているのに手続き管理に出ない原因の多くが、
     # documents 未登録（または tasks が無くFKで登録できない）なので、ここで整合させる。
-    if user_id and procedure_id and pdf_url and not selected_document_id:
-        pdf_basename = os.path.basename(pdf_url)
+    if user_id and procedure_id and pdf_basename and not selected_document_id:
         candidate_path = os.path.join(save_dir, pdf_basename)
         if os.path.exists(candidate_path):
             db = DatabaseManager()
@@ -567,22 +551,26 @@ def roadmap():
                 finally:
                     db.disconnect()
 
-    print(f'[roadmap] user_id={user_id} procedure_id={procedure_id} pdf_url={pdf_url}')
+    if user_id and pdf_basename:
+        if selected_document_id:
+            pdf_url = url_for('main.serve_pdf', doc_id=selected_document_id)
+        else:
+            pdf_url = url_for('main.serve_generated_file', filename=pdf_basename)
 
-    # pdf_url に対応するプレビューPNGを探す
+    # pdf_basename に対応するプレビューPNGを探す
     preview_url = None
-    if pdf_url:
-        png_fname = os.path.basename(pdf_url).replace('.pdf', '.png')
+    if user_id and pdf_basename:
+        png_fname = pdf_basename.replace('.pdf', '.png')
         png_path = os.path.join(save_dir, png_fname)
         if os.path.exists(png_path):
-            preview_url = url_for('static', filename=f'pdf/generated/{png_fname}')
+            preview_url = url_for('main.serve_generated_file', filename=png_fname)
 
     # 画面表示用の固有ロードマップIDを生成
     roadmap_display_id = _build_roadmap_display_id(
         user_id=user_id,
         procedure_id=procedure_id,
         flow_key=flow_key,
-        pdf_basename=os.path.basename(pdf_url) if pdf_url else '',
+        pdf_basename=pdf_basename or '',
         document_id=selected_document_id,
     )
 
@@ -698,7 +686,7 @@ def question():
 
     return render_template(
         'main/question.html',
-        questions_json=json.dumps(questions_data, ensure_ascii=False),
+        questions_data=questions_data,
         flow_key=flow_key,
     )
 
@@ -868,8 +856,9 @@ def serve_pdf(doc_id):
     if not doc:
         return jsonify({'ok': False, 'error': 'ファイルが見つかりません。'}), 404
 
-    file_path = doc['file_path']
-    if not os.path.exists(file_path):
+    file_path = os.path.abspath(doc['file_path'])
+    save_dir = os.path.abspath(_PDF_GENERATED_DIR)
+    if os.path.commonpath([save_dir, file_path]) != save_dir or not os.path.exists(file_path):
         return jsonify({'ok': False, 'error': 'ファイルが存在しません。'}), 404
 
     return send_file(
@@ -877,6 +866,36 @@ def serve_pdf(doc_id):
         mimetype='application/pdf',
         as_attachment=False,          # インライン表示
         download_name=doc['file_name'],
+    )
+
+
+@bp.route('/pdf/generated/<filename>')
+def serve_generated_file(filename):
+    """生成済み PDF / PNG をログイン本人のみへ配信する。"""
+    user_id = session.get('user_id')
+    if not user_id:
+        return jsonify({'ok': False, 'error': 'ログインが必要です。'}), 401
+
+    candidate = os.path.basename(filename)
+    expected_prefix = f'tensyutsu_{user_id}_'
+    if (
+        candidate != filename
+        or not candidate.startswith(expected_prefix)
+        or not (candidate.endswith('.pdf') or candidate.endswith('.png'))
+    ):
+        return jsonify({'ok': False, 'error': 'アクセス権限がありません。'}), 403
+
+    save_dir = os.path.abspath(_PDF_GENERATED_DIR)
+    file_path = os.path.abspath(os.path.join(save_dir, candidate))
+    if os.path.commonpath([save_dir, file_path]) != save_dir or not os.path.exists(file_path):
+        return jsonify({'ok': False, 'error': 'ファイルが存在しません。'}), 404
+
+    mimetype = 'application/pdf' if candidate.endswith('.pdf') else 'image/png'
+    return send_file(
+        file_path,
+        mimetype=mimetype,
+        as_attachment=False,
+        download_name=candidate,
     )
 
 

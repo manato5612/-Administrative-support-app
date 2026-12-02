@@ -1,17 +1,37 @@
-from flask import Flask
+from flask import Flask, abort, request, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from config import Config
+import hmac
 import os
+import secrets
 from dotenv import load_dotenv
 
 db = SQLAlchemy()
 migrate = Migrate()
 load_dotenv()
 
+
+def _get_csrf_token():
+    token = session.get('_csrf_token')
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session['_csrf_token'] = token
+    return token
+
+
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.jinja_env.globals['csrf_token'] = _get_csrf_token
+
+    @app.before_request
+    def _csrf_protect():
+        if request.method in ('POST', 'PUT', 'PATCH', 'DELETE'):
+            expected = session.get('_csrf_token')
+            submitted = request.form.get('csrf_token') or request.headers.get('X-CSRFToken')
+            if not expected or not submitted or not hmac.compare_digest(expected, submitted):
+                abort(400, description='Invalid CSRF token')
     # データベース登録
     # .envから取得
     user = os.getenv('DB_USER', 'root')

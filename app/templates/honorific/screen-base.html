@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/destyle.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/common.css') }}">
     <title>{% block title %}{% endblock %} | シゴデキ</title>
@@ -62,6 +63,7 @@
             {% block form %}
             <form id="{% block form_id %}screen-form{% endblock %}" action="{% block form_action %}#{% endblock %}"
                 method="{% block form_method %}post{% endblock %}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 {% block form_content %}{% endblock %}
                 {% block button_area %}
                 <div id="button-area">
@@ -78,6 +80,16 @@
         </div>
     </main>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        (function () {
+            var meta = document.querySelector('meta[name="csrf-token"]');
+            if (meta && window.jQuery) {
+                window.jQuery.ajaxSetup({
+                    headers: { 'X-CSRFToken': meta.getAttribute('content') }
+                });
+            }
+        })();
+    </script>
     {% block scripts %}
     <script src="{{ url_for('static', filename='JavaScript/honorific-screen-base.js') }}"></script>
     {% endblock %}

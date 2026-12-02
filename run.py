@@ -204,4 +204,5 @@ if __name__ == '__main__':
     except Exception as e:
         print(f'[setup] Seed error: {e}')
     port = int(os.getenv('PORT', '5000'))
-    app.run(debug=True, host='127.0.0.1', port=port)
+    debug_mode = os.getenv('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(debug=debug_mode, host='127.0.0.1', port=port)
