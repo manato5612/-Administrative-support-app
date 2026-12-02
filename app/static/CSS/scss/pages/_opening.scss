@@ -1,0 +1,136 @@
+// オープニングページ専用スタイル
+.opening-page {
+  max-height: 852px;
+  background: #f8f8f8;
+  color: #000;
+}
+
+.opening-main {
+  min-height: 100%;
+}
+
+.opening-page #items-container {
+  max-width: 393px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.opening-hero {
+  position: relative;
+  width: 393px;
+  margin: 0 -22px;
+  height: 503px;
+  background: #d9d9d9;
+  overflow: hidden;
+}
+
+.opening-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.opening-hero__bg.is-active {
+  opacity: 1;
+}
+
+.opening-hero__bg--question {
+  background-image: url('/static/IMAGE/質問宣材画像.png');
+}
+
+.opening-hero__bg--roadmap {
+  background-image: url('/static/IMAGE/ロードマップ宣材画像.png');
+}
+
+.opening-hero__bg--pdf {
+  background-image: url('/static/IMAGE/PDF生成宣材画像.png');
+}
+
+.opening-navi {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.opening-navi .line {
+  display: block;
+  width: 35px;
+  height: 2px;
+  background: rgba(141, 141, 141, 0.5);
+  cursor: pointer;
+}
+
+.opening-navi .line.active {
+  background: #64e25e;
+}
+
+.opening-copy {
+  padding: 14px 0;
+}
+
+.opening-text {
+  // color: rgba(129, 128, 128, 0.50);
+  font-family: Inter;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%; /* 36px */
+  letter-spacing: 2.4px;
+  display: none;
+}
+
+.opening-text.is-active {
+  display: block;
+}
+
+.opening-text .is-muted {
+  color: rgba(129, 128, 128, 0.5);
+}
+
+.opening-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 40px;
+}
+
+.opening-link {
+  display: block;
+  text-decoration: none;
+}
+
+.opening-form {
+  width: 100%;
+}
+
+.opening-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 350px;
+  height: 55px;
+  // padding: 8px 110px;
+  border-radius: 10px;
+  color: #FFF;
+  text-align: center;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%; /* 15px */
+}
+
+#login-button {
+  background: #64e25e;
+}
+
+#create-account-button {
+  background: #8a8a8a;
+}

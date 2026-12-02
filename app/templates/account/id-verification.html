@@ -1,0 +1,103 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}本人確認書類{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/id-verification.css') }}">{% endblock %}
+{% block body_class %}screen-base-page id-verification-page{% endblock %}
+{% block screen_title %}本人確認書類{% endblock %}
+{% block form_id %}id-verification-form{% endblock %}
+{% block form_action %}{{ url_for('account.new_account_registration_confirmation') }}{% endblock %}
+{% block form_method %}get{% endblock %}
+{% block intro_illustration %}
+<img src="{{ url_for('static', filename='IMAGE/1544077817.png') }}" alt="ノートPCで作業する女性のイラスト">
+{% endblock %}
+{% block intro_heading %}いずれかの本人確認書類を選択し登録してください{% endblock %}
+
+
+{% block progress %}
+<div id="progress-bar">
+    <div id="progress-fill-1"></div>
+    <div id="progress-fill-2"></div>
+    <div id="progress-fill-3"></div>
+</div>
+{% endblock %}
+
+{% block form_content %}
+<fieldset class="id-document-types">
+    <legend class="sr-only">本人確認書類の種類</legend>
+    <label><input type="radio" name="doc_type" value="license" data-front-src="{{ url_for('static', filename='IMAGE/運転免許証(表面).png') }}" data-back-src="{{ url_for('static', filename='IMAGE/運転免許証(裏面).png') }}" checked>運転免許証</label>
+    <label><input type="radio" name="doc_type" value="record" data-front-src="{{ url_for('static', filename='IMAGE/運転経歴証明書(表面).png') }}" data-back-src="{{ url_for('static', filename='IMAGE/運転経歴証明書(裏面).png') }}">運転経歴証明書</label>
+    <label><input type="radio" name="doc_type" value="passport" data-front-src="{{ url_for('static', filename='IMAGE/パスポート.png') }}">パスポート</label>
+    <label><input type="radio" name="doc_type" value="mynumber" data-front-src="{{ url_for('static', filename='IMAGE/マイナンバーカード.png') }}">マイナンバーカード</label>
+    <label><input type="radio" name="doc_type" value="residence" data-front-src="{{ url_for('static', filename='IMAGE/在留カード(表面).png') }}" data-back-src="{{ url_for('static', filename='IMAGE/在留カード(裏面).png') }}">在留カード</label>
+</fieldset>
+
+<h3 class="id-section-title">運転免許証</h3>
+
+<section class="id-upload-card">
+    <img
+        id="id-front-sample-image"
+        src="{{ url_for('static', filename='IMAGE/運転免許証(表面).png') }}"
+        alt="本人確認書類の表面見本"
+    >
+    <input
+        id="id-front-file"
+        class="id-upload-card__file"
+        type="file"
+        name="front_image"
+        accept="image/*"
+        capture="environment"
+    >
+    <label for="id-front-file" class="id-upload-card__file-trigger">＋ 表面を登録する</label>
+</section>
+<section class="id-uploaded-card" id="id-front-uploaded-card" hidden>
+    <img id="id-front-uploaded-image" src="" alt="アップロードした表面画像">
+    <button type="button" class="id-uploaded-card__cancel" data-target-input="id-front-file" aria-label="表面画像を取り消し">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+            <circle cx="12.5" cy="12.5" r="12.5" fill="#7E7E7E"/>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+            <path d="M14.25 4.75L4.75 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.75 4.75L14.25 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+</section>
+
+<section class="id-upload-card">
+    <img
+        id="id-back-sample-image"
+        src="{{ url_for('static', filename='IMAGE/運転免許証(裏面).png') }}"
+        alt="本人確認書類の裏面見本"
+    >
+    <input
+        id="id-back-file"
+        class="id-upload-card__file"
+        type="file"
+        name="back_image"
+        accept="image/*"
+        capture="environment"
+    >
+    <label for="id-back-file" class="id-upload-card__file-trigger">＋ 裏面を登録する</label>
+</section>
+<section class="id-uploaded-card" id="id-back-uploaded-card" hidden>
+    <img id="id-back-uploaded-image" src="" alt="アップロードした裏面画像">
+    <button type="button" class="id-uploaded-card__cancel" data-target-input="id-back-file" aria-label="裏面画像を取り消し">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+            <circle cx="12.5" cy="12.5" r="12.5" fill="#7E7E7E"/>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+            <path d="M14.25 4.75L4.75 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.75 4.75L14.25 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+</section>
+
+{% endblock %}
+
+{% block submit_button %}
+<button id="id-next-btn" class="id-next-btn" type="submit" disabled>次へ</button>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='JavaScript/account-id-verification.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,4 @@
+// 余白計算用
+@function spacing($multiplier: 1) {
+  @return $multiplier * 8px;
+}

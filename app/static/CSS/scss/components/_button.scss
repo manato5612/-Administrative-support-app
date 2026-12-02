@@ -1,0 +1,27 @@
+@import '../abstracts/variables';
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &--primary {
+    background-color: $color-primary;
+    color: #fff;
+    border: none;
+  }
+
+  &--secondary {
+    background-color: $color-secondary;
+    color: #fff;
+    border: none;
+  }
+}

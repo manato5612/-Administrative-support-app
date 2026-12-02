@@ -1,0 +1,17 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}履歴{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/history.css') }}">
+{% endblock %}
+{% block body_class %}screen-base-page history-page{% endblock %}
+{% block screen_title %}履歴{% endblock %}
+{% block close_url %}{{ history_close_url }}{% endblock %}
+{% block back_button %}{% endblock %}
+{% block progress %}{% endblock %}
+{% block intro_section %}{% endblock %}
+
+{% block form %}
+<section class="history-main" aria-label="履歴一覧">
+</section>
+{% endblock %}

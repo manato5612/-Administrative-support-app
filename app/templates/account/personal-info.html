@@ -1,0 +1,147 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}個人情報{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/personal-info.css') }}">{% endblock %}
+{% block body_class %}screen-base-page personal-info-page{% endblock %}
+{% block screen_title %}個人情報{% endblock %}
+{% block form_id %}personal-info-form{% endblock %}
+{% block form_action %}{{ url_for('account.id_verification') }}{% endblock %}
+{% block intro_heading %}行政手続きに必要な情報を入力してください{% endblock %}
+{% block intro_illustration %}
+<img src="{{ url_for('static', filename='IMAGE/1544077817.png') }}" alt="ノートPCで作業する女性のイラスト">
+{% endblock %}
+{% block alert_description %}入力内容を確認してください。{% endblock %}
+{% block back_button %}{% endblock %}
+
+{% block progress %}
+            <div id="progress-bar">
+                <div id="progress-fill-1"></div>
+                <div id="progress-fill-2"></div>
+                <div id="progress-fill-3"></div>
+            </div>
+{% endblock %}
+
+{% block form_content %}
+<section id="personal-basic-info-section">
+    <h3 class="personal-section-heading">手続き者氏名</h3>
+    <div class="personal-form-group-container">
+        <div class="personal-form-group-item">
+            <label for="last-name">姓</label><span class="required">*</span>
+            <input type="text" id="last-name" name="last_name" autocomplete="family-name">
+        </div>
+        <div class="personal-form-group-item">
+            <label for="first-name">名</label><span class="required">*</span>
+            <input type="text" id="first-name" name="first_name" autocomplete="given-name">
+        </div>
+    </div>
+    <div class="personal-form-group-container">
+        <div class="personal-form-group-item">
+            <label for="last-name-kana">セイ</label><span class="required">*</span>
+            <input type="text" id="last-name-kana" name="last_name_kana" autocomplete="family-name">
+        </div>
+        <div class="personal-form-group-item">
+            <label for="first-name-kana">メイ</label><span class="required">*</span>
+            <input type="text" id="first-name-kana" name="first_name_kana" autocomplete="given-name">
+        </div>
+    </div>
+    <div class="personal-form-group-item">
+        <label for="phone-number">電話番号(例：08012345678)</label><span class="required">*</span>
+        <input type="tel" id="phone-number" name="phone_number" autocomplete="tel" minlength="10" maxlength="11" inputmode="numeric" pattern="[0-9]*" title="10桁または11桁の数字で入力してください">
+    </div>
+    <div class="personal-form-group-item">
+        <label for="birth-date">生年月日(例：20200101)</label><span class="required">*</span>
+        <input type="text" id="birth-date" name="birth_date" autocomplete="bday" minlength="8" maxlength="8" inputmode="numeric" pattern="[0-9]*" title="8桁の数字で入力してください">
+    </div>
+    <div class="personal-form-group-item">
+        <label for="gender">性別</label><span class="required">*</span>
+        <select name="gender" id="gender">
+            <option value=""></option>
+            <option value="男">男性</option>
+            <option value="女">女性</option>
+        </select>
+    </div>
+    <div class="personal-form-group-container">
+        <div class="personal-form-group-item" id="postal-code-group">
+            <label for="postal-code">郵便番号(例：5300001)</label><span class="required">*</span>
+            <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code" minlength="7" maxlength="7" inputmode="numeric" pattern="[0-9]*" title="7桁の数字で入力してください">
+        </div>
+        <div class="personal-postal-search-container">
+            <button type="button" id="postal-search-btn">検索</button>
+        </div>
+    </div>
+    <div class="personal-form-group-item">
+        <label for="prefecture">都道府県</label><span class="required">*</span>
+        <select name="prefecture" id="prefecture">
+            <option value=""></option>
+            <option value="北海道">北海道</option>
+            <option value="青森県">青森県</option>
+            <option value="岩手県">岩手県</option>
+            <option value="宮城県">宮城県</option>
+            <option value="秋田県">秋田県</option>
+            <option value="山形県">山形県</option>
+            <option value="福島県">福島県</option>
+            <option value="茨城県">茨城県</option>
+            <option value="栃木県">栃木県</option>
+            <option value="群馬県">群馬県</option>
+            <option value="埼玉県">埼玉県</option>
+            <option value="千葉県">千葉県</option>
+            <option value="東京都">東京都</option>
+            <option value="神奈川県">神奈川県</option>
+            <option value="新潟県">新潟県</option>
+            <option value="富山県">富山県</option>
+            <option value="石川県">石川県</option>
+            <option value="福井県">福井県</option>
+            <option value="山梨県">山梨県</option>
+            <option value="長野県">長野県</option>
+            <option value="岐阜県">岐阜県</option>
+            <option value="静岡県">静岡県</option>
+            <option value="愛知県">愛知県</option>
+            <option value="三重県">三重県</option>
+            <option value="滋賀県">滋賀県</option>
+            <option value="京都府">京都府</option>
+            <option value="大阪府">大阪府</option>
+            <option value="兵庫県">兵庫県</option>
+            <option value="奈良県">奈良県</option>
+            <option value="和歌山県">和歌山県</option>
+            <option value="鳥取県">鳥取県</option>
+            <option value="島根県">島根県</option>
+            <option value="岡山県">岡山県</option>
+            <option value="広島県">広島県</option>
+            <option value="山口県">山口県</option>
+            <option value="徳島県">徳島県</option>
+            <option value="香川県">香川県</option>
+            <option value="愛媛県">愛媛県</option>
+            <option value="高知県">高知県</option>
+            <option value="福岡県">福岡県</option>
+            <option value="佐賀県">佐賀県</option>
+            <option value="長崎県">長崎県</option>
+            <option value="熊本県">熊本県</option>
+            <option value="大分県">大分県</option>
+            <option value="宮崎県">宮崎県</option>
+            <option value="鹿児島県">鹿児島県</option>
+            <option value="沖縄県">沖縄県</option>
+        </select>
+    </div>
+    <div class="personal-form-group-item">
+        <label for="address-line">市区町村以降を入力</label><span class="required">*</span>
+        <input type="text" id="address-line" name="address_line" autocomplete="street-address">
+    </div>
+</section>
+
+<section id="personal-description-section">
+    <p class="section-description">ここで登録する姓名や住所は、行政手続き時の書類等に記載される情報となります。また別途登録する本人確認書類の情報と一致している必要があります。※絵文字の入力には対応していません。</p>
+    <button type="button" class="personal-help-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="8.25" stroke="#B5B5B5" stroke-width="2"/>
+            <circle cx="11.0001" cy="16.5013" r="0.458333" fill="#B5B5B5" stroke="#B5B5B5"/>
+            <path d="M11 14.668V13.3673C11 12.5018 11.5539 11.7333 12.375 11.4596C13.1961 11.1859 13.75 10.4175 13.75 9.55192V9.08152C13.75 7.61048 12.5575 6.41797 11.0864 6.41797H11C9.48122 6.41797 8.25 7.64919 8.25 9.16797" stroke="#B5B5B5" stroke-width="2"/>
+        </svg>
+        <p>ヘルプ</p>
+    </button>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='JavaScript/account-new-account.js') }}"></script>
+{% endblock %}

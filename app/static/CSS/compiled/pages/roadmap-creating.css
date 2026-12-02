@@ -1,0 +1,69 @@
+body.roadmap-creating-page {
+  padding-bottom: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.roadmap-creating-main {
+  position: relative;
+  max-width: 393px;
+  margin: 0 auto;
+  min-height: calc(100vh - 108px);
+  padding: 190px 0 90px;
+  overflow: visible;
+}
+
+.roadmap-creating-main__wave {
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  height: 120px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.roadmap-creating-main__wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.roadmap-creating-main__wave path {
+  fill: none;
+  stroke: #64e25e;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.roadmap-creating-main__wave--top {
+  top: 34px;
+}
+
+.roadmap-creating-main__wave--bottom {
+  bottom: 18px;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.roadmap-creating-main__illustration {
+  margin: 0 auto;
+  width: 244px;
+  height: 244px;
+}
+
+.roadmap-creating-main__illustration img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.roadmap-creating-main__message {
+  margin: 36px auto 0;
+  width: 243px;
+  color: #000;
+  text-align: center;
+  font-family: Inter, 'Noto Sans JP', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}

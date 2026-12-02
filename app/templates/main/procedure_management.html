@@ -1,0 +1,99 @@
+<!-- heder画面継承↓ -->
+{% extends "honorific/home-screen-base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/procedure-management.css') }}">
+{% endblock %}
+
+{% block body_class %}procedure-dashboard-page{% endblock %}
+
+{% block content %}
+<main class="procedure-dashboard">
+    <section class="procedure-dashboard__header">
+        <h2 class="procedure-dashboard__heading">手続き中</h2>
+        <a class="procedure-dashboard__edit" href="#" data-edit-toggle role="button" aria-pressed="false">編集</a>
+    </section>
+     
+    <section class="procedure-dashboard-list{% if not roadmap_entries %} is-hidden{% endif %}" aria-label="進行中の手続き一覧">
+        {% for roadmap in roadmap_entries %}
+        <article class="procedure-dashboard-card" data-roadmap-item>
+            <a
+                class="procedure-dashboard-card__button"
+                href="{{ roadmap.url }}"
+                aria-label="{{ roadmap.title }}のロードマップを開く"
+                data-proc-id="{{ roadmap.procedure_id or '' }}"
+                data-doc-id="{{ roadmap.document_id or '' }}"
+                data-pdf-name="{{ roadmap.pdf_name or '' }}"
+                data-display-id="{{ roadmap.display_id }}"
+            >
+                <div class="procedure-dashboard-card__icon-wrap" aria-hidden="true">
+                    <svg class="procedure-dashboard-card__icon" xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 27 27" fill="none">
+                        <rect width="27" height="27" fill="#F3F3F3"/>
+                        <path d="M17.4375 5.625C19.0175 5.625 19.8075 5.625 20.375 6.00419C20.6207 6.16835 20.8316 6.37929 20.9958 6.62497C21.375 7.19247 21.375 7.98248 21.375 9.5625V20.25C21.375 22.3713 21.375 23.432 20.716 24.091C20.057 24.75 18.9963 24.75 16.875 24.75H10.125C8.00368 24.75 6.94302 24.75 6.28401 24.091C5.625 23.432 5.625 22.3713 5.625 20.25V9.5625C5.625 7.98248 5.625 7.19247 6.00419 6.62497C6.16835 6.37929 6.37929 6.16835 6.62497 6.00419C7.19247 5.625 7.98248 5.625 9.5625 5.625" stroke="#8A8A8A"/>
+                        <path d="M10.125 5.625C10.125 4.38236 11.1324 3.375 12.375 3.375H14.625C15.8676 3.375 16.875 4.38236 16.875 5.625C16.875 6.86764 15.8676 7.875 14.625 7.875H12.375C11.1324 7.875 10.125 6.86764 10.125 5.625Z" stroke="#8A8A8A"/>
+                        <path d="M10.125 13.5L16.875 13.5" stroke="#8A8A8A" stroke-linecap="round"/>
+                        <path d="M10.125 18L14.625 18" stroke="#8A8A8A" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="procedure-dashboard-card__body">
+                    <div class="procedure-dashboard-card__top">
+                        <h3 class="procedure-dashboard-card__title">{{ roadmap.title }}</h3>
+                        <div class="procedure-dashboard-card__meta">
+                            <p class="procedure-dashboard-card__meta-line">
+                                <span class="procedure-dashboard-card__meta-key">ID</span>
+                                <span class="procedure-dashboard-card__meta-value">{{ roadmap.display_id }}</span>
+                            </p>
+                            <p class="procedure-dashboard-card__meta-line">
+                                <span class="procedure-dashboard-card__meta-key">作成日</span>
+                                <span class="procedure-dashboard-card__meta-value">{{ roadmap.created_date }}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="procedure-dashboard-card__bottom">
+                        <div class="procedure-dashboard-card__progress-row">
+                            <span class="procedure-dashboard-card__progress-label">進行状況</span>
+                            <div class="procedure-dashboard-card__progress-track" role="img" aria-label="進行状況 {{ roadmap.progress_percent }}パーセント">
+                                <span class="procedure-dashboard-card__progress-bar{% if roadmap.progress_percent >= 100 %} is-completed{% endif %}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 通常（遷移） -->
+                <svg class="procedure-dashboard-card__arrow procedure-dashboard-card__arrow--default" xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none" aria-hidden="true">
+                    <path d="M9.15496 6L15.2578 12L9.15496 18" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                </svg>
+                <!-- 編集モード時（削除） -->
+                <button class="procedure-dashboard-card__delete" type="button" data-delete-roadmap aria-label="このロードマップを削除">
+                    <svg class="procedure-dashboard-card__arrow procedure-dashboard-card__arrow--delete" xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none" aria-hidden="true">
+                        <rect width="24.4114" height="24" fill="white"/>
+                        <path d="M12.2051 3C17.2607 3.00018 21.3594 7.02955 21.3594 12C21.3594 16.9705 17.2607 20.9998 12.2051 21C7.14931 21 3.05078 16.9706 3.05078 12C3.05078 7.02944 7.14931 3 12.2051 3ZM12.2041 11.2979L8.49316 7.64941L7.7793 8.35059L11.4912 12L7.7793 15.6494L8.49316 16.3506L12.2041 12.7012L15.917 16.3506L16.6299 15.6494L12.918 12L16.6299 8.35059L15.917 7.64941L12.2041 11.2979Z" fill="#FF3B30"/>
+                    </svg>
+                </button>
+            </a>
+        </article>
+        {% endfor %}
+    </section>
+
+    <section class="procedure-dashboard-empty{% if roadmap_entries %} is-hidden{% endif %}" aria-label="手続きがない状態">
+        <div class="procedure-dashboard-empty__image" role="img" aria-label="手続きがない状態のイラスト"></div>
+        <h3 class="procedure-dashboard-empty__title">手続きはまだありません</h3>
+        <p class="procedure-dashboard-empty__text">
+            手続きを行うとこちらに追加します。<br>
+            まずは施設をさがして手続きを始めてみましょう。
+        </p>
+        <a class="procedure-dashboard-empty__start-button" href="{{ url_for('procedure.list_') }}">
+            <span class="procedure-dashboard-empty__start-label">カンタン行政手続きを始める</span>
+            <svg class="procedure-dashboard-empty__start-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M9 6L15 12L9 18" stroke="white" stroke-width="2"/>
+            </svg>
+        </a>
+    </section>
+</main>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='JavaScript/main-index.js') }}"></script>
+<script src="{{ url_for('static', filename='JavaScript/procedure-management.js') }}"></script>
+{% endblock %}

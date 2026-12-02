@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/destyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/common.css') }}">
+    <title>ログイン | シゴデキ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/login.css') }}">
+</head>
+<body class="login-page">
+    <main class="login-main">
+        <h1 class="login-title">メールアドレスとパスワードを<br>入力してください。</h1>
+
+        <form class="login-form{% if error %} is-error{% endif %}" action="{{ url_for('auth.login') }}" method="post">
+            <div class="login-form__field">
+                <input
+                    class="login-form__input"
+                    type="text"
+                    name="username"
+                    placeholder="example@sigodeki.jp"
+                    autocomplete="username"
+                    value="{{ request.form.get('username', '') }}"
+                >
+            </div>
+
+            <div class="login-form__field login-form__field--password">
+                <input
+                    class="login-form__input"
+                    id="login-password-input"
+                    type="password"
+                    name="password"
+                    placeholder="パスワード"
+                    autocomplete="current-password"
+                >
+                <button
+                    id="login-password-toggle"
+                    class="login-form__password-toggle"
+                    type="button"
+                    aria-label="パスワード表示切り替え"
+                >
+                    <!-- 非表示時 -->
+                    <svg class="login-form__eye-icon login-form__eye-icon--off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M8.78913 8.78738C8.43147 9.14513 8.23053 9.63031 8.23047 10.1362C8.23041 10.6422 8.43122 11.1274 8.78879 11.4852C9.14645 11.8429 9.63163 12.0438 10.1375 12.0439C10.6435 12.0439 11.1287 11.8431 11.4864 11.4855" stroke="#818080" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.1458 5.14175C3.75556 6.20187 2.77479 7.71371 2.36595 9.41609C2.29757 9.6887 2.29757 9.97403 2.36595 10.2466C3.16433 13.5181 6.11887 15.8161 9.97074 15.8161C11.6113 15.8232 13.2182 15.3475 14.5927 14.4486" stroke="#818080" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M11.7148 4.54224C15.193 5.14224 17.9485 7.74224 18.6864 11.1153C18.7258 11.2965 18.7258 11.4845 18.6864 11.6657C18.4382 12.7657 17.9391 13.7935 17.2282 14.6657" stroke="#818080" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2.40234 2.58545L17.6357 17.8188" stroke="#818080" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- 表示時 -->
+                    <svg class="login-form__eye-icon login-form__eye-icon--on" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10.0003 4.16797C5.59677 4.16797 3.09277 7.4922 2.12983 9.12176C1.90644 9.49981 1.79474 9.68883 1.8066 9.98368C1.81845 10.2785 1.94871 10.4633 2.20923 10.8328C3.34518 12.4441 6.18839 15.8346 10.0003 15.8346C13.8123 15.8346 16.6555 12.4441 17.7914 10.8328C18.0519 10.4633 18.1822 10.2785 18.1941 9.98368C18.2059 9.68883 18.0942 9.49981 17.8708 9.12176C16.9079 7.4922 14.4039 4.16797 10.0003 4.16797Z" stroke="#818080" stroke-width="2"/>
+                        <circle cx="10.0003" cy="10.0013" r="3.33333" fill="#818080"/>
+                   </svg>
+                </button>
+            </div>
+
+            {% if error %}
+                <p class="login-form__error" role="alert" aria-live="polite">
+                    <span class="login-form__error-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="9" stroke="#F42727" stroke-width="1.2"/>
+                            <circle cx="12" cy="8" r="1.2" fill="#F42727"/>
+                            <path d="M12 11V16" stroke="#F42727" stroke-width="1.2" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="login-form__error-text">{{ error }}</span>
+                </p>
+            {% endif %}
+
+            <button class="login-form__submit" type="submit">ログイン</button>
+
+            <p class="login-form__forgot-text">
+                パスワードを忘れた方は
+                <a class="login-form__forgot-link" href="#">こちら</a>
+            </p>
+        </form>
+    </main>
+
+    <footer class="login-footer">
+        <p class="login-footer__terms-text">
+            ログインすると、シゴデキの
+            <a class="login-footer__inline-link" href="#">利用規約</a>
+            および
+            <a class="login-footer__inline-link" href="#">プライバシーポリシー</a>
+            に同意したものとみなされます。
+        </p>
+        <a href="{{ url_for('account.new_account') }}" class="login-footer__register-link">新しいアカウントを作成しますか？</a>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{{ url_for('static', filename='JavaScript/auth-login.js') }}"></script>
+</body>
+</html>

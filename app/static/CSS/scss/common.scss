@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
+
+// common styles shared by all pages
+
+// abstracts
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+// base
+@import 'base/reset';
+@import 'base/base';
+
+// layout
+@import 'layout/header';
+@import 'layout/footer';
+@import 'layout/grid';
+
+// components
+@import 'components/button';
+@import 'components/form';
+@import 'components/card';
+
+// shared page layout template styles
+@import 'pages/screen-base';

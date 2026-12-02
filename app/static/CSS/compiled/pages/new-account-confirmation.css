@@ -1,0 +1,582 @@
+.new-account-page,
+.new-account-confirmation-page {
+  background-color: #fff;
+  color: #000;
+}
+
+.new-account-page header,
+.new-account-confirmation-page header {
+  border-bottom: none;
+}
+
+.new-account-page header::after,
+.new-account-confirmation-page header::after {
+  content: none;
+}
+
+.new-account-page #progress-bar,
+.new-account-confirmation-page #progress-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 31px;
+}
+
+.new-account-page #progress-fill-1,
+.new-account-confirmation-page #progress-fill-1 {
+  width: 168px;
+  height: 4px;
+  background: #64E25E;
+}
+
+.new-account-confirmation-page #progress-fill-2 {
+  width: 168px;
+  height: 4px;
+  background: #64E25E;
+}
+
+.new-account-page #intro-section,
+.new-account-confirmation-page #intro-section {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.new-account-page #intro-heading,
+.new-account-confirmation-page #intro-heading {
+  display: flex;
+  width: 222px;
+  height: 39px;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #000;
+  font-family: Inter;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  /* 27px */
+}
+
+.new-account-page #intro-illustration,
+.new-account-confirmation-page #intro-illustration {
+  width: 111px;
+  height: 86px;
+  flex-shrink: 0;
+  aspect-ratio: 111/86;
+}
+
+.new-account-page #basic-info-section input:focus,
+.new-account-confirmation-page #basic-info-section input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.new-account-page #basic-info-section .toggle-password,
+.new-account-confirmation-page #basic-info-section .toggle-password {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.new-account-page #basic-info-section .toggle-password .icon-visible,
+.new-account-confirmation-page #basic-info-section .toggle-password .icon-visible {
+  display: none;
+}
+
+.new-account-page #basic-info-section .toggle-password.is-visible .icon-hidden,
+.new-account-confirmation-page #basic-info-section .toggle-password.is-visible .icon-hidden {
+  display: none;
+}
+
+.new-account-page #basic-info-section .toggle-password.is-visible .icon-visible,
+.new-account-confirmation-page #basic-info-section .toggle-password.is-visible .icon-visible {
+  display: block;
+}
+
+.new-account-page #basic-info-section .preview-value,
+.new-account-confirmation-page #basic-info-section .preview-value {
+  width: 88%;
+  height: 23px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  color: #000;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0;
+}
+
+.new-account-page #basic-info-section #password-preview,
+.new-account-page #basic-info-section #password-confirm-preview,
+.new-account-confirmation-page #basic-info-section #password-preview,
+.new-account-confirmation-page #basic-info-section #password-confirm-preview {
+  letter-spacing: 0.15em;
+}
+
+.new-account-page #basic-info-section .section-heading-1,
+.new-account-confirmation-page #basic-info-section .section-heading-1 {
+  display: flex;
+  width: 203px;
+  height: 18px;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 47px;
+  color: #000;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  /* 24px */
+}
+
+.new-account-page #basic-info-section .form-email,
+.new-account-confirmation-page #basic-info-section .form-email {
+  width: 350px;
+  height: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  border-bottom: solid rgba(129, 128, 128, 0.5) 1px;
+  margin-bottom: 45px;
+  position: relative;
+}
+
+.new-account-page #basic-info-section .form-email label,
+.new-account-confirmation-page #basic-info-section .form-email label {
+  display: flex;
+  width: 115px;
+  height: 20px;
+  justify-content: center;
+  color: #818080;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 24px */
+  position: relative;
+  z-index: 2;
+  transform-origin: left top;
+  will-change: transform;
+  transition: font-size 0.2s ease, transform 0.2s ease;
+}
+
+.new-account-page #basic-info-section .form-email span,
+.new-account-confirmation-page #basic-info-section .form-email span {
+  display: flex;
+  width: 26px;
+  height: 20px;
+  justify-content: center;
+  color: #F42727;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 21px */
+  position: relative;
+  z-index: 2;
+  transform-origin: left top;
+  will-change: transform;
+  transition: font-size 0.2s ease, transform 0.2s ease;
+}
+
+.new-account-page #basic-info-section .form-email input,
+.new-account-confirmation-page #basic-info-section .form-email input {
+  width: 88%;
+  height: 23px;
+  position: absolute;
+  left: 0;
+  z-index: 1;
+}
+
+.new-account-page #basic-info-section .form-password,
+.new-account-confirmation-page #basic-info-section .form-password {
+  width: 350px;
+  height: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  border-bottom: solid rgba(129, 128, 128, 0.5) 1px;
+  margin-bottom: 45px;
+  position: relative;
+}
+
+.new-account-page #basic-info-section .form-password label,
+.new-account-confirmation-page #basic-info-section .form-password label {
+  display: flex;
+  width: 81px;
+  height: 20px;
+  justify-content: center;
+  color: #818080;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 24px */
+  position: relative;
+  z-index: 2;
+  transform-origin: left top;
+  will-change: transform;
+  transition: font-size 0.2s ease, transform 0.2s ease;
+}
+
+.new-account-page #basic-info-section .form-password span,
+.new-account-confirmation-page #basic-info-section .form-password span {
+  display: flex;
+  width: 26px;
+  height: 20px;
+  justify-content: center;
+  color: #F42727;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 21px */
+  position: relative;
+  z-index: 2;
+  transform-origin: left top;
+  will-change: transform;
+  transition: font-size 0.2s ease, transform 0.2s ease;
+}
+
+.new-account-page #basic-info-section .form-password input,
+.new-account-confirmation-page #basic-info-section .form-password input {
+  width: 88%;
+  height: 23px;
+  position: absolute;
+  left: 0;
+  z-index: 1;
+}
+
+.new-account-page #basic-info-section .form-password .password-wrapper,
+.new-account-confirmation-page #basic-info-section .form-password .password-wrapper {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 9.83px;
+}
+
+.new-account-page #basic-info-section .form-password-confirm,
+.new-account-confirmation-page #basic-info-section .form-password-confirm {
+  width: 350px;
+  height: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  border-bottom: solid rgba(129, 128, 128, 0.5) 1px;
+  margin-bottom: 47px;
+  position: relative;
+}
+
+.new-account-page #basic-info-section .form-password-confirm label,
+.new-account-confirmation-page #basic-info-section .form-password-confirm label {
+  display: flex;
+  width: 126px;
+  height: 20px;
+  justify-content: center;
+  color: #818080;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 24px */
+  position: relative;
+  z-index: 2;
+  transform-origin: left top;
+  will-change: transform;
+  transition: font-size 0.2s ease, transform 0.2s ease;
+}
+
+.new-account-page #basic-info-section .form-password-confirm span,
+.new-account-confirmation-page #basic-info-section .form-password-confirm span {
+  display: flex;
+  width: 26px;
+  height: 20px;
+  justify-content: center;
+  color: #F42727;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 21px */
+  position: relative;
+  z-index: 2;
+  transform-origin: left top;
+  will-change: transform;
+  transition: font-size 0.2s ease, transform 0.2s ease;
+}
+
+.new-account-page #basic-info-section .form-password-confirm input,
+.new-account-confirmation-page #basic-info-section .form-password-confirm input {
+  width: 88%;
+  height: 23px;
+  position: absolute;
+  left: 0;
+  z-index: 1;
+}
+
+.new-account-page #basic-info-section .form-password-confirm .password-wrapper,
+.new-account-confirmation-page #basic-info-section .form-password-confirm .password-wrapper {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 9.83px;
+}
+
+.new-account-page #basic-info-section .form-email label,
+.new-account-page #basic-info-section .form-password label,
+.new-account-page #basic-info-section .form-password-confirm label,
+.new-account-confirmation-page #basic-info-section .form-email label,
+.new-account-confirmation-page #basic-info-section .form-password label,
+.new-account-confirmation-page #basic-info-section .form-password-confirm label {
+  width: auto;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.new-account-page #basic-info-section .form-email span,
+.new-account-page #basic-info-section .form-password span,
+.new-account-page #basic-info-section .form-password-confirm span,
+.new-account-confirmation-page #basic-info-section .form-email span,
+.new-account-confirmation-page #basic-info-section .form-password span,
+.new-account-confirmation-page #basic-info-section .form-password-confirm span {
+  width: auto;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.new-account-page #basic-info-section .form-email.is-filled label,
+.new-account-page #basic-info-section .form-password.is-filled label,
+.new-account-page #basic-info-section .form-password-confirm.is-filled label,
+.new-account-confirmation-page #basic-info-section .form-email.is-filled label,
+.new-account-confirmation-page #basic-info-section .form-password.is-filled label,
+.new-account-confirmation-page #basic-info-section .form-password-confirm.is-filled label {
+  font-size: 12px;
+  line-height: 150%;
+  /* 18px */
+  transform: translateY(-10px);
+}
+
+.new-account-page #basic-info-section .form-email.is-filled span,
+.new-account-page #basic-info-section .form-password.is-filled span,
+.new-account-page #basic-info-section .form-password-confirm.is-filled span,
+.new-account-confirmation-page #basic-info-section .form-email.is-filled span,
+.new-account-confirmation-page #basic-info-section .form-password.is-filled span,
+.new-account-confirmation-page #basic-info-section .form-password-confirm.is-filled span {
+  font-size: 12px;
+  transform: translateY(-10px);
+}
+
+.new-account-page #basic-info-section .form-email.is-filled input,
+.new-account-page #basic-info-section .form-password.is-filled input,
+.new-account-page #basic-info-section .form-password-confirm.is-filled input,
+.new-account-confirmation-page #basic-info-section .form-email.is-filled input,
+.new-account-confirmation-page #basic-info-section .form-password.is-filled input,
+.new-account-confirmation-page #basic-info-section .form-password-confirm.is-filled input {
+  bottom: 0;
+  color: #000;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 24px */
+}
+
+.new-account-page #basic-info-section .form-email.is-filled .preview-value,
+.new-account-page #basic-info-section .form-password.is-filled .preview-value,
+.new-account-page #basic-info-section .form-password-confirm.is-filled .preview-value,
+.new-account-confirmation-page #basic-info-section .form-email.is-filled .preview-value,
+.new-account-confirmation-page #basic-info-section .form-password.is-filled .preview-value,
+.new-account-confirmation-page #basic-info-section .form-password-confirm.is-filled .preview-value {
+  bottom: 0;
+}
+
+.new-account-page #basic-info-section .form-email.is-filled input, .new-account-page #basic-info-section .form-email.is-filled .preview-value,
+.new-account-confirmation-page #basic-info-section .form-email.is-filled input,
+.new-account-confirmation-page #basic-info-section .form-email.is-filled .preview-value {
+  width: 100%;
+  color: #000;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 24px */
+}
+
+.new-account-confirmation-page #newsletter-section .newsletter-preview-value {
+  color: #000;
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 150%;
+  margin-bottom: 62px;
+}
+
+.new-account-page .section-heading-2,
+.new-account-confirmation-page .section-heading-2 {
+  display: flex;
+  width: 213px;
+  height: 18px;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: #000;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  /* 24px */
+}
+
+.new-account-page .section-description,
+.new-account-confirmation-page .section-description {
+  width: 350px;
+  height: 14px;
+  margin-bottom: 24px;
+  color: #7E7E7E;
+  font-family: Inter;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  /* 14.4px */
+}
+
+.new-account-page .checkbox-area,
+.new-account-confirmation-page .checkbox-area {
+  display: flex;
+  width: 295px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+
+.new-account-page .checkbox-area #newsletter,
+.new-account-confirmation-page .checkbox-area #newsletter {
+  display: none;
+}
+
+.new-account-page .checkbox-area span,
+.new-account-confirmation-page .checkbox-area span {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: solid #B5B5B5 1px;
+}
+
+.new-account-page .checkbox-area .checkbox-text,
+.new-account-confirmation-page .checkbox-area .checkbox-text {
+  display: flex;
+  width: 270px;
+  height: 22px;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #000;
+  font-family: Inter;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 19.5px */
+}
+
+.new-account-page .checkbox-area input:checked + span,
+.new-account-confirmation-page .checkbox-area input:checked + span {
+  border: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' fill='none'%3E%3Ccircle cx='8.5' cy='8.5' r='8' fill='white' stroke='%2364E25E'/%3E%3Ccircle cx='8.5' cy='8.5' r='5.5' fill='%2364E25E'/%3E%3C/svg%3E");
+  background-size: 17px 17px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.new-account-page .section-note,
+.new-account-confirmation-page .section-note {
+  width: 277px;
+  height: 19px;
+  margin-bottom: 62px;
+  color: #B5B5B5;
+  font-family: Inter;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  /* 16.5px */
+  letter-spacing: 0.55px;
+}
+
+.new-account-page #button-area button,
+.new-account-confirmation-page #button-area button {
+  position: absolute;
+  bottom: 50px;
+  display: flex;
+  width: 350px;
+  height: 60px;
+  padding: 8px 110px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 5px;
+  background: #D4D4D4;
+  color: #FFF;
+  border: none;
+  cursor: not-allowed;
+  text-align: center;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  /* 16px */
+}
+
+.new-account-page #button-area button.is-enabled,
+.new-account-confirmation-page #button-area button.is-enabled {
+  background: #64E25E;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  #intro-section {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  #intro-illustration {
+    display: flex;
+    justify-content: flex-end;
+  }
+  #intro-illustration img {
+    max-width: 100px;
+    width: 100px;
+  }
+}

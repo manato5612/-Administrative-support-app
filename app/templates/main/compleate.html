@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/destyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/compleate.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <p>ロードマップ</p>
+    </header>
+    <main>
+        <div class="complete_aria">
+            <p>お疲れ様でした。<br>
+            手続きが完了しました。</p>
+            <div class="button">
+                <input type="submit" value="ホームへ">
+            </div>
+        </div>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{{ url_for('static', filename='JavaScript/main-compleate.js') }}"></script>
+</body>
+</html>

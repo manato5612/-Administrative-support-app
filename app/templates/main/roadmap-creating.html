@@ -1,0 +1,45 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}ロードマップ作成中{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/roadmap-creating.css') }}">{% endblock %}
+{% block body_class %}screen-base-page roadmap-creating-page{% endblock %}
+{% block screen_title %}ロードマップ作成中{% endblock %}
+{% block back_button %}{% endblock %}
+{% block close_button %}{% endblock %}
+{% block progress %}{% endblock %}
+{% block intro_section %}{% endblock %}
+
+{% block form %}
+<section class="roadmap-creating-main" aria-label="ロードマップ作成中">
+    <div class="roadmap-creating-main__wave roadmap-creating-main__wave--top" aria-hidden="true">
+        <svg viewBox="0 0 393 120" preserveAspectRatio="none">
+            <path d="M-10 70 C 70 45, 150 40, 210 70 C 260 95, 330 95, 410 75"></path>
+            <path d="M-10 82 C 70 57, 150 52, 210 82 C 260 107, 330 107, 410 87"></path>
+        </svg>
+    </div>
+
+    <div class="roadmap-creating-main__illustration" aria-hidden="true">
+        <img src="{{ url_for('static', filename='IMAGE/1533368733.png') }}" alt="">
+    </div>
+
+    <h2 class="roadmap-creating-main__message">
+        回答データから<br>
+        ロードマップを作成中
+    </h2>
+
+    <div class="roadmap-creating-main__wave roadmap-creating-main__wave--bottom" aria-hidden="true">
+        <svg viewBox="0 0 393 120" preserveAspectRatio="none">
+            <path d="M-10 70 C 70 45, 150 40, 210 70 C 260 95, 330 95, 410 75"></path>
+            <path d="M-10 82 C 70 57, 150 52, 210 82 C 260 107, 330 107, 410 87"></path>
+        </svg>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    window.FLOW_KEY = {{ flow_key | tojson }};
+</script>
+<script src="{{ url_for('static', filename='JavaScript/main-roadmap-creating.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}シゴデキについて{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/about.css') }}">
+{% endblock %}
+{% block body_class %}screen-base-page about-page{% endblock %}
+{% block screen_title %}シゴデキについて{% endblock %}
+{% block close_url %}{{ about_close_url }}{% endblock %}
+{% block back_button %}{% endblock %}
+{% block progress %}{% endblock %}
+{% block intro_section %}{% endblock %}
+
+{% block form %}
+<section class="about-main" aria-label="シゴデキについて">
+</section>
+{% endblock %}

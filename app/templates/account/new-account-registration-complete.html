@@ -1,0 +1,26 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}アカウント登録完了{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/new-account-registration-complete.css') }}">{% endblock %}
+{% block body_class %}screen-base-page registration-complete-page{% endblock %}
+{% block screen_title %}アカウント登録完了{% endblock %}
+{% block close_url %}/opening{% endblock %}
+{% block back_button %}{% endblock %}
+{% block close_button %}{% endblock %}
+
+{% block progress %}{% endblock %}
+{% block intro_section %}
+<p id="sub-discription">
+    アカウント登録完了<br>再度ログインしてください
+</p>
+<div id="illustration-container">
+    <img class="first-login-image" src="{{ url_for('static', filename='IMAGE/1539594522.png') }}" alt="ようこそイラスト">
+</div>
+{% endblock %}
+
+{% block form_id %}registration-complete-form{% endblock %}
+{% block form_action %}{{ url_for('auth.login') }}{% endblock %}
+{% block form_method %}get{% endblock %}
+{% block form_content %}{% endblock %}
+{% block submit_disabled_attr %}{% endblock %}
+{% block submit_label %}ログインへ{% endblock %}

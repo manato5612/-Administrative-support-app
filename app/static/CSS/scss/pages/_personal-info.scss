@@ -1,0 +1,300 @@
+@import '../abstracts/variables';
+
+.personal-info-page {
+  background-color: #fff;
+  color: #000;
+
+  header {
+    border-bottom: none;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  #progress-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 31px;
+  }
+
+  #progress-fill-1 {
+    width: 110px;
+    height: 4px;
+    background: #64e25e;
+  }
+
+  #progress-fill-2 {
+    width: 110px;
+    height: 4px;
+    background: #d9d9d9;
+  }
+
+  #progress-fill-3 {
+    width: 110px;
+    height: 4px;
+    background: #d9d9d9;
+  }
+
+  #intro-section {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 44px;
+  }
+
+  #intro-heading {
+    display: flex;
+    width: 222px;
+    height: 39px;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #000;
+    font-family: Inter;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 150%;
+  }
+
+  #intro-illustration {
+    width: 111px;
+    height: 86px;
+    flex-shrink: 0;
+    aspect-ratio: 111/86;
+  }
+
+  #personal-basic-info-section {
+    .personal-section-heading {
+      display: flex;
+      width: 203px;
+      height: 18px;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 41px;
+      color: #000;
+      font-family: Inter;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 150%;
+    }
+
+    .personal-form-group-container {
+      display: flex;
+      gap: 30px;
+      width: 350px;
+    }
+
+    .personal-form-group-item {
+      width: 350px;
+      height: 31px;
+      position: relative;
+      border-bottom: 1px solid rgba(129, 128, 128, 0.5);
+      margin-bottom: 55px;
+      display: flex;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .personal-form-group-container .personal-form-group-item {
+      width: 160px;
+      margin-bottom: 55px;
+    }
+
+    #postal-code-group{
+      width: 250px;
+      margin-bottom: 55px;
+    }
+
+    label {
+      color: #818080;
+      font-family: Inter;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      transform-origin: left top;
+      transition: font-size 0.2s ease, transform 0.2s ease;
+    }
+
+    .required {
+      color: #f42727;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      transform-origin: left top;
+      transition: font-size 0.2s ease, transform 0.2s ease;
+    }
+
+    input,
+    select {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 23px;
+      border: none;
+      background: transparent;
+      color: #000;
+      font-family: Inter;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      outline: none;
+      box-shadow: none;
+      padding: 0;
+      transition: bottom 0.2s ease;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+
+    .personal-postal-search-container {
+      width: 72px;
+      height: 34px;
+	  border-radius: 5px;
+	  background: #D4D4D4;
+	  display: flex;
+	  justify-content: center;
+	  align-items: center;
+	  cursor: not-allowed;
+      transition: background-color 0.2s ease;
+
+      &.is-enabled {
+        background: #64e25e;
+        cursor: pointer;
+      }
+    }
+
+    #postal-search-btn {
+		color: #FFF;
+		text-align: center;
+		font-family: Inter;
+		font-size: 13px;
+		font-style: normal;
+		font-weight: 700;
+		line-height: 150%; /* 19.5px */
+        background: transparent;
+        border: none;
+        cursor: not-allowed;
+
+        &.is-enabled {
+          cursor: pointer;
+        }
+    }
+
+    .personal-form-group-item.is-filled label {
+      font-size: 12px;
+      transform: translateY(-10px);
+    }
+
+    .personal-form-group-item.is-filled .required {
+      font-size: 12px;
+      transform: translateY(-10px);
+    }
+
+    .personal-form-group-item.is-filled input,
+    .personal-form-group-item.is-filled select {
+      bottom: 0;
+    }
+  }
+
+  #personal-description-section {
+	margin-bottom: 50px;
+
+    .section-description {
+		width: 350px;
+		height: 92px;
+		color: #B5B5B5;
+		font-family: Inter;
+		font-size: 13px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 150%; /* 19.5px */
+		letter-spacing: 0.65px;
+    }
+
+    .personal-help-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 5px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #b5b5b5;
+      cursor: pointer;
+    }
+
+    .personal-help-button p {
+      color: #b5b5b5;
+      font-family: Inter;
+      font-size: 15px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      letter-spacing: 0.75px;
+    }
+  }
+
+  #button-area {
+    button {
+      // 画面固有のボタンスタイルを優先
+      margin-bottom: 50px;
+      display: flex;
+      width: 350px;
+      height: 60px;
+      padding: 8px 110px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border-radius: 5px;
+      background: #d4d4d4;
+      color: #fff;
+      border: none;
+      cursor: not-allowed;
+      text-align: center;
+      font-family: Inter;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 100%;
+
+      &.is-enabled {
+        background: #64e25e;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .personal-info-page {
+    #intro-section {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    #intro-illustration {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    #intro-illustration img {
+      max-width: 100px;
+      width: 100px;
+    }
+  }
+}

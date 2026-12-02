@@ -1,0 +1,10 @@
+転出届 question_Situation 0:すべて 1:日本国籍のみ 2:外国籍のみ
+届出人が本人か否か
+外国籍か日本籍か
+
+
+データベースの変更について
+データの中身を変えた場合は何もなしでOK
+データの構造自体を変えた場合は下のコードをターミナルで打ってください
+.\.venv\Scripts\python -m flask db migrate -m      ここからはコメント"Fix database schema and seed data"
+.\.venv\Scripts\python -m flask db upgrade

@@ -1,0 +1,57 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}アカウント{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/mypage-acount.css') }}">
+{% endblock %}
+{% block body_class %}screen-base-page account-settings-page{% endblock %}
+{% block screen_title %}アカウント{% endblock %}
+{% block close_url %}{{ url_for('main.mypage') }}{% endblock %}
+{% block back_button %}{% endblock %}
+{% block progress %}{% endblock %}
+{% block intro_section %}{% endblock %}
+
+{% block form %}
+<section class="account-settings-main" aria-label="アカウント設定">
+    <h3 class="account-settings-main__heading">基本情報</h3>
+
+    <a href="#" class="account-settings-row">
+        <span class="account-settings-row__label">メールアドレス</span>
+        <span class="account-settings-row__value">{{ account_email }}</span>
+        <span class="account-settings-row__arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                <path d="M9.375 6.25L15.625 12.5L9.375 18.75" stroke="#222222"/>
+            </svg>
+        </span>
+    </a>
+
+    <a href="#" class="account-settings-row">
+        <span class="account-settings-row__label">パスワード</span>
+        <span class="account-settings-row__value">{{ password_status }}</span>
+        <span class="account-settings-row__arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                <path d="M9.375 6.25L15.625 12.5L9.375 18.75" stroke="#222222"/>
+            </svg>
+        </span>
+    </a>
+
+    <a href="#" class="account-settings-row">
+        <span class="account-settings-row__label">ログイン履歴</span>
+        <span class="account-settings-row__value"></span>
+        <span class="account-settings-row__arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                <path d="M9.375 6.25L15.625 12.5L9.375 18.75" stroke="#222222"/>
+            </svg>
+        </span>
+    </a>
+    <a href="{{ url_for('auth.logout') }}" class="account-settings-row">
+        <span class="account-settings-row__label">ログアウト</span>
+        <span class="account-settings-row__value"></span>
+        <span class="account-settings-row__arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                <path d="M9.375 6.25L15.625 12.5L9.375 18.75" stroke="#222222"/>
+            </svg>
+        </span>
+    </a>
+</section>
+{% endblock %}

@@ -1,0 +1,405 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}ロードマップ{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/roadmap.css') }}">{% endblock %}
+{% block body_class %}screen-base-page roadmap-page{% endblock %}
+{% block screen_title %}ロードマップ{% endblock %}
+{% block close_url %}/procedure/list{% endblock %}
+{% block back_button %}{% endblock %}
+
+{% block progress %}{% endblock %}
+
+{% block intro_section %}
+    <section id="intro-section">
+        <div class="container">
+            <h2 id="intro-heading">手続きを完了してください</h2>
+            <p id="intro-discription">ロードマップに沿ってステップごとに手続きを完了させてください。<br>すべてのステップを終えると手続きは終了です。</p>
+        </div>
+        <div id="intro-illustration">
+            <img src="{{ url_for('static', filename='IMAGE/1544077817.png') }}" alt="ノートPCで作業する女性のイラスト">
+        </div>
+    </section>
+{% endblock %}
+
+{% block form %}
+<!-- PDF プレビューモーダル -->
+<div id="pdf-preview-modal" class="pdf-preview-modal" aria-hidden="true" role="dialog" aria-label="書類プレビュー">
+    <div class="pdf-preview-modal__backdrop"></div>
+    <div class="pdf-preview-modal__content">
+        <button class="pdf-preview-modal__close" aria-label="閉じる">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <img id="pdf-preview-modal__img" src="" alt="書類プレビュー">
+    </div>
+</div>
+<!-- DEBUG: pdf_url={{ pdf_url }} -->
+<section class="roadmap-main" aria-label="ロードマップ">
+    <section class="roadmap-list" aria-label="手続き一覧">
+        <div class="roadmap-card" data-roadmap-card>
+            <div class="roadmap-card__head">
+                <span class="roadmap-card__check" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 37 37" fill="none">
+                        <circle cx="18.5" cy="18.5" r="13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                        <path d="M12.3337 18.5L16.9587 23.125L24.667 13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+                <div class="roadmap-card__texts">
+                    <p class="roadmap-card__step">STEP1</p>
+                    <p class="roadmap-card__title">住所変更の届出(転入/転居)</p>
+                </div>
+                <span class="roadmap-card__arrow" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6L15 12L9 18" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="roadmap-card__content">
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--items">
+                    <h3 class="roadmap-card__detail-number">No.1</h3>
+                    <h2 class="roadmap-card__detail-title">必要な持ち物</h2>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">本人確認書類</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">印鑑(認印)</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">転入届</p>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--document">
+                    <h3 class="roadmap-card__detail-number">No.2</h3>
+                    <h2 class="roadmap-card__detail-title">書類の内容を確認</h2>
+                    <p class="roadmap-card__detail-text">
+                        書類をダウンロードしてアカウントに登録している情報が反映されているか確認しましょう。記載内容を変更する場合は、修正フォームから修正してください。
+                    </p>
+                    <h3 class="roadmap-card__detail-label">書類名</h3>
+                    <h2 class="roadmap-card__detail-value">転入届</h2>
+                    <div id="roadmap-document-image-area" class="roadmap-card__document-image-area">
+                        {% if preview_url %}
+                        <img src="{{ preview_url }}" class="roadmap-card__pdf-preview" alt="転出届プレビュー">
+                        {% else %}
+                        <img src="{{ url_for('static', filename='IMAGE/住民異動届(転入届).jpg') }}" alt="住民異動届(転入届)">
+                        {% endif %}
+                    </div>
+                    <div class="roadmap-card__button-group">
+                        {% if pdf_url %}<a href="{{ pdf_url }}" class="roadmap-card__action-button" download>PDFでダウンロード</a>{% else %}<button class="roadmap-card__action-button" type="button" disabled>PDFでダウンロード</button>{% endif %}
+                        <button class="roadmap-card__action-button roadmap-card__action-button--edit" type="button">修正</button>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--office">
+                    <h3 class="roadmap-card__detail-number">No.3</h3>
+                    <h2 class="roadmap-card__detail-title">提出先窓口</h2>
+                    <div
+                        id="roadmap-office-map-area"
+                        class="roadmap-card__map-area"
+                        data-lat="{{ roadmap_office_lat }}"
+                        data-lng="{{ roadmap_office_lng }}"
+                        data-name="{{ roadmap_office_name }}"
+                        data-address="{{ roadmap_office_address }}"
+                        data-map-id="{{ roadmap_map_id }}"
+                        data-has-api-key="{{ '1' if google_maps_api_key else '0' }}"
+                        aria-label="提出先窓口の地図"
+                    ></div>
+                    <h3 class="roadmap-card__detail-label">施設名</h3>
+                    <h2 class="roadmap-card__detail-value">大阪市役所 1階 住民登録窓口</h2>
+                    <h3 class="roadmap-card__detail-label">住所</h3>
+                    <p class="roadmap-card__detail-text">大阪府大阪市中央区備後町1-1-1</p>
+                    <h3 class="roadmap-card__detail-label">受付時間</h3>
+                    <p class="roadmap-card__detail-text">平日9:00 ~ 17:30</p>
+                    <h3 class="roadmap-card__detail-label">混雑しやすい時間帯</h3>
+                    <p class="roadmap-card__detail-text">月曜日(午前・正午前)</p>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--deadline">
+                    <h3 class="roadmap-card__detail-number">No.4</h3>
+                    <h2 class="roadmap-card__detail-title">手続きの期限</h2>
+                    <p class="roadmap-card__detail-text">
+                        引越しから<span class="roadmap-card__deadline-highlight">14日以内</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--
+        <a href="#" class="roadmap-card" data-roadmap-card>
+            <div class="roadmap-card__head">
+                <span class="roadmap-card__check" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 37 37" fill="none">
+                        <circle cx="18.5" cy="18.5" r="13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                        <path d="M12.3337 18.5L16.9587 23.125L24.667 13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+                <div class="roadmap-card__texts">
+                    <p class="roadmap-card__step">STEP2</p>
+                    <p class="roadmap-card__title">国民健康保険の加入・住所変更</p>
+                </div>
+                <span class="roadmap-card__arrow" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6L15 12L9 18" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="roadmap-card__content">
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--items">
+                    <h3 class="roadmap-card__detail-number">No.1</h3>
+                    <h2 class="roadmap-card__detail-title">必要な持ち物</h2>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">本人確認書類</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">印鑑(認印)</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">転入届</p>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--document">
+                    <h3 class="roadmap-card__detail-number">No.2</h3>
+                    <h2 class="roadmap-card__detail-title">書類の内容を確認</h2>
+                    <p class="roadmap-card__detail-text">
+                        書類をダウンロードしてアカウントに登録している情報が反映されているか確認しましょう。記載内容を変更する場合は、修正フォームから修正してください。
+                    </p>
+                    <h3 class="roadmap-card__detail-label">書類名</h3>
+                    <h2 class="roadmap-card__detail-value">転入届</h2>
+                    <div id="roadmap-document-image-area" class="roadmap-card__document-image-area">
+                        {% if pdf_url %}
+                        <img src="{{ preview_url }}" class="roadmap-card__pdf-preview" alt="転出届プレビュー">
+                        {% endif %}
+                    </div>
+                    <div class="roadmap-card__button-group">
+                        {% if pdf_url %}<a href="{{ pdf_url }}" class="roadmap-card__action-button" download>PDFでダウンロード</a>{% else %}<button class="roadmap-card__action-button" type="button" disabled>PDFでダウンロード</button>{% endif %}
+                        <button class="roadmap-card__action-button roadmap-card__action-button--edit" type="button">修正</button>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--office">
+                    <h3 class="roadmap-card__detail-number">No.3</h3>
+                    <h2 class="roadmap-card__detail-title">提出先窓口</h2>
+                    <div id="roadmap-office-map-area" class="roadmap-card__map-area"></div>
+                    <h3 class="roadmap-card__detail-label">施設名</h3>
+                    <h2 class="roadmap-card__detail-value">大阪市役所 1階 住民登録窓口</h2>
+                    <h3 class="roadmap-card__detail-label">住所</h3>
+                    <p class="roadmap-card__detail-text">大阪府大阪市中央区備後町1-1-1</p>
+                    <h3 class="roadmap-card__detail-label">受付時間</h3>
+                    <p class="roadmap-card__detail-text">平日9:00 ~ 17:30</p>
+                    <h3 class="roadmap-card__detail-label">混雑しやすい時間帯</h3>
+                    <p class="roadmap-card__detail-text">月曜日(午前・正午前)</p>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--deadline">
+                    <h3 class="roadmap-card__detail-number">No.4</h3>
+                    <h2 class="roadmap-card__detail-title">手続きの期限</h2>
+                    <p class="roadmap-card__detail-text">
+                        引越しから<span class="roadmap-card__deadline-highlight">14日以内</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+
+        <a href="#" class="roadmap-card" data-roadmap-card>
+            <div class="roadmap-card__head">
+                <span class="roadmap-card__check" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 37 37" fill="none">
+                        <circle cx="18.5" cy="18.5" r="13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                        <path d="M12.3337 18.5L16.9587 23.125L24.667 13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+                <div class="roadmap-card__texts">
+                    <p class="roadmap-card__step">STEP3</p>
+                    <p class="roadmap-card__title">国民年金の住所変更</p>
+                </div>
+                <span class="roadmap-card__arrow" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6L15 12L9 18" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="roadmap-card__content">
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--items">
+                    <h3 class="roadmap-card__detail-number">No.1</h3>
+                    <h2 class="roadmap-card__detail-title">必要な持ち物</h2>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">本人確認書類</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">印鑑(認印)</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">転入届</p>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--document">
+                    <h3 class="roadmap-card__detail-number">No.2</h3>
+                    <h2 class="roadmap-card__detail-title">書類の内容を確認</h2>
+                    <p class="roadmap-card__detail-text">
+                        書類をダウンロードしてアカウントに登録している情報が反映されているか確認しましょう。記載内容を変更する場合は、修正フォームから修正してください。
+                    </p>
+                    <h3 class="roadmap-card__detail-label">書類名</h3>
+                    <h2 class="roadmap-card__detail-value">転入届</h2>
+                    <div id="roadmap-document-image-area" class="roadmap-card__document-image-area">
+                        {% if pdf_url %}
+                        <img src="{{ preview_url }}" class="roadmap-card__pdf-preview" alt="転出届プレビュー">
+                        {% endif %}
+                    </div>
+                    <div class="roadmap-card__button-group">
+                        {% if pdf_url %}<a href="{{ pdf_url }}" class="roadmap-card__action-button" download>PDFでダウンロード</a>{% else %}<button class="roadmap-card__action-button" type="button" disabled>PDFでダウンロード</button>{% endif %}
+                        <button class="roadmap-card__action-button roadmap-card__action-button--edit" type="button">修正</button>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--office">
+                    <h3 class="roadmap-card__detail-number">No.3</h3>
+                    <h2 class="roadmap-card__detail-title">提出先窓口</h2>
+                    <div id="roadmap-office-map-area" class="roadmap-card__map-area"></div>
+                    <h3 class="roadmap-card__detail-label">施設名</h3>
+                    <h2 class="roadmap-card__detail-value">大阪市役所 1階 住民登録窓口</h2>
+                    <h3 class="roadmap-card__detail-label">住所</h3>
+                    <p class="roadmap-card__detail-text">大阪府大阪市中央区備後町1-1-1</p>
+                    <h3 class="roadmap-card__detail-label">受付時間</h3>
+                    <p class="roadmap-card__detail-text">平日9:00 ~ 17:30</p>
+                    <h3 class="roadmap-card__detail-label">混雑しやすい時間帯</h3>
+                    <p class="roadmap-card__detail-text">月曜日(午前・正午前)</p>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--deadline">
+                    <h3 class="roadmap-card__detail-number">No.4</h3>
+                    <h2 class="roadmap-card__detail-title">手続きの期限</h2>
+                    <p class="roadmap-card__detail-text">
+                        引越しから<span class="roadmap-card__deadline-highlight">14日以内</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+
+        <a href="#" class="roadmap-card" data-roadmap-card>
+            <div class="roadmap-card__head">
+                <span class="roadmap-card__check" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 37 37" fill="none">
+                        <circle cx="18.5" cy="18.5" r="13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                        <path d="M12.3337 18.5L16.9587 23.125L24.667 13.875" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+                <div class="roadmap-card__texts">
+                    <p class="roadmap-card__step">STEP4</p>
+                    <p class="roadmap-card__title">児童手当の住所変更</p>
+                </div>
+                <span class="roadmap-card__arrow" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6L15 12L9 18" stroke="#2A4157" stroke-opacity="0.24" stroke-width="2"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="roadmap-card__content">
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--items">
+                    <h3 class="roadmap-card__detail-number">No.1</h3>
+                    <h2 class="roadmap-card__detail-title">必要な持ち物</h2>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">本人確認書類</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">印鑑(認印)</p>
+                    </div>
+                    <div class="roadmap-card__item-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <circle cx="12.5" cy="12.5" r="9.375" fill="white" stroke="#D4D4D4" stroke-width="1.2"/>
+                            <path d="M8.33366 12.5L11.4587 15.625L16.667 9.375" stroke="#D4D4D4" stroke-width="1.2"/>
+                        </svg>
+                        <p class="roadmap-card__item-label">転入届</p>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--document">
+                    <h3 class="roadmap-card__detail-number">No.2</h3>
+                    <h2 class="roadmap-card__detail-title">書類の内容を確認</h2>
+                    <p class="roadmap-card__detail-text">
+                        書類をダウンロードしてアカウントに登録している情報が反映されているか確認しましょう。記載内容を変更する場合は、修正フォームから修正してください。
+                    </p>
+                    <h3 class="roadmap-card__detail-label">書類名</h3>
+                    <h2 class="roadmap-card__detail-value">転入届</h2>
+                    <div id="roadmap-document-image-area" class="roadmap-card__document-image-area">
+                        {% if pdf_url %}
+                        <img src="{{ preview_url }}" class="roadmap-card__pdf-preview" alt="転出届プレビュー">
+                        {% endif %}
+                    </div>
+                    <div class="roadmap-card__button-group">
+                        {% if pdf_url %}<a href="{{ pdf_url }}" class="roadmap-card__action-button" download>PDFでダウンロード</a>{% else %}<button class="roadmap-card__action-button" type="button" disabled>PDFでダウンロード</button>{% endif %}
+                        <button class="roadmap-card__action-button roadmap-card__action-button--edit" type="button">修正</button>
+                    </div>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--office">
+                    <h3 class="roadmap-card__detail-number">No.3</h3>
+                    <h2 class="roadmap-card__detail-title">提出先窓口</h2>
+                    <div id="roadmap-office-map-area" class="roadmap-card__map-area"></div>
+                    <h3 class="roadmap-card__detail-label">施設名</h3>
+                    <h2 class="roadmap-card__detail-value">大阪市役所 1階 住民登録窓口</h2>
+                    <h3 class="roadmap-card__detail-label">住所</h3>
+                    <p class="roadmap-card__detail-text">大阪府大阪市中央区備後町1-1-1</p>
+                    <h3 class="roadmap-card__detail-label">受付時間</h3>
+                    <p class="roadmap-card__detail-text">平日9:00 ~ 17:30</p>
+                    <h3 class="roadmap-card__detail-label">混雑しやすい時間帯</h3>
+                    <p class="roadmap-card__detail-text">月曜日(午前・正午前)</p>
+                </div>
+                <div class="roadmap-card__detail-section roadmap-card__detail-section--deadline">
+                    <h3 class="roadmap-card__detail-number">No.4</h3>
+                    <h2 class="roadmap-card__detail-title">手続きの期限</h2>
+                    <p class="roadmap-card__detail-text">
+                        引越しから<span class="roadmap-card__deadline-highlight">14日以内</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        -->
+    </section>
+
+    <p class="roadmap-id">ID : {{ roadmap_display_id }}</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='JavaScript/main-roadmap.js') }}"></script>
+{% if google_maps_api_key %}
+<script defer src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key }}&callback=initRoadmapOfficeMap&loading=async" onerror="handleRoadmapMapError()"></script>
+{% endif %}
+{% endblock %}

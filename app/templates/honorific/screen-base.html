@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/destyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/common.css') }}">
+    <title>{% block title %}{% endblock %} | シゴデキ</title>
+    {% block styles %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}screen-base-page{% endblock %}"
+    data-close-url="{% block close_url %}/opening{% endblock %}">
+    <header>
+        <div id="header-container">
+            <div id="box"></div>
+            <section id="navigatioon-items">
+                {% block back_button %}
+                <button id="back-btn-navi" type="button" aria-label="戻る">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M11.25 4.5L6.75 9L11.25 13.5" stroke="#222222" />
+                    </svg>
+                </button>
+                {% endblock %}
+                <h4 id="screen-title">{% block screen_title %}{% endblock %}</h4>
+                {% block close_button %}
+                <button id="close-btn-navi" type="button" aria-label="閉じる">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M13.5 4.5L4.5 13.5" stroke="#222222" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M4.5 4.5L13.5 13.5" stroke="#222222" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                {% endblock %}
+            </section>
+        </div>
+    </header>
+    <main>
+        <div id="alert-area">
+            <div id="alert-box">
+                <h3 id="alert-title">{% block alert_title %}エラー{% endblock %}</h3>
+                <p id="alert-description">{% block alert_description %}入力内容を確認してください。{% endblock %}</p>
+                <button id="alert-confirm-btn" type="button">{% block alert_button_text %}確認する{% endblock %}</button>
+            </div>
+        </div>
+        <div id="items-container">
+            {% block progress %}
+            <div id="progress-bar">
+                <div id="progress-fill-1"></div>
+                <div id="progress-fill-2"></div>
+            </div>
+            {% endblock %}
+            {% block intro_section %}
+            <section id="intro-section">
+                <h2 id="intro-heading">{% block intro_heading %}{% endblock %}</h2>
+                <div id="intro-illustration">
+                    {% block intro_illustration %}{% endblock %}
+                </div>
+            </section>
+            {% endblock %}
+
+            {% block form %}
+            <form id="{% block form_id %}screen-form{% endblock %}" action="{% block form_action %}#{% endblock %}"
+                method="{% block form_method %}post{% endblock %}">
+                {% block form_content %}{% endblock %}
+                {% block button_area %}
+                <div id="button-area">
+                    {% block submit_button %}
+                    <button type="submit" id="next-btn" class="btn-next" {% block submit_disabled_attr %}disabled{%
+                        endblock %}>
+                        {% block submit_label %}次へ{% endblock %}
+                    </button>
+                    {% endblock %}
+                </div>
+                {% endblock %}
+            </form>
+            {% endblock %}
+        </div>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    {% block scripts %}
+    <script src="{{ url_for('static', filename='JavaScript/honorific-screen-base.js') }}"></script>
+    {% endblock %}
+</body>
+
+</html>

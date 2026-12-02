@@ -1,0 +1,46 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}質問{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/question.css') }}">{% endblock %}
+{% block body_class %}screen-base-page question-page{% endblock %}
+{% block screen_title %}カンタン行政手続き{% endblock %}
+{% block close_url %}/opening{% endblock %}
+{% block form_id %}question-form{% endblock %}
+{% block form_action %}{{ url_for('main.question') }}{% endblock %}
+{% block alert_description %}入力内容を確認してください。{% endblock %}
+{% block back_button %}{% endblock %}
+
+{% block intro_section %}
+    <section id="intro-section">
+        <div class="container">
+            <h2 id="intro-heading">質問に回答してください</h2>
+            <p id="intro-discription">当てはまる内容を選択してください。詳細に入力していただくと、手続きが素早く行えます</p>
+        </div>
+        <div id="intro-illustration">
+            <img src="{{ url_for('static', filename='IMAGE/1544077817.png') }}" alt="ノートPCで作業する女性のイラスト">
+        </div>
+    </section>
+{% endblock %}
+
+{% block form %}
+    <section class="question-main question-card" data-roadmap-url="{{ url_for('main.roadmap_creating', flow_key=flow_key) }}" aria-labelledby="question-title">
+        <p class="question-card__number">Q1</p>
+        <h3 id="question-title" class="question-card__title">引越し先はどこですか？</h3>
+
+        <div id="question-answer-options" class="question-card__answer-options" role="group" aria-label="回答選択">
+        </div>
+
+        <p class="question-card__hint">該当する回答を選択してください</p>
+        
+        <button type="button" class="question-card__next-button">次へ</button>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    window.QUESTIONS_DATA = {{ questions_json | safe }};
+    window.FLOW_KEY = {{ flow_key | tojson }};
+</script>
+<script src="{{ url_for('static', filename='JavaScript/main-question.js') }}"></script>
+{% endblock %}

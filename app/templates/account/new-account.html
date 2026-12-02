@@ -1,0 +1,70 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}アカウント登録{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/new-account.css') }}">{% endblock %}
+{% block body_class %}screen-base-page new-account-page{% endblock %}
+{% block screen_title %}アカウント登録{% endblock %}
+{% block form_id %}account-form{% endblock %}
+{% block form_action %}{{ url_for('account.new_account_confirmation') }}{% endblock %}
+{% block intro_heading %}アカウント登録に必要な情報を入力してください{% endblock %}
+{% block intro_illustration %}
+<img src="{{ url_for('static', filename='IMAGE/1544077817.png') }}" alt="ノートPCで作業する女性のイラスト">
+{% endblock %}
+{% block alert_description %}入力内容を確認してください。{% endblock %}
+{% block back_button %}{% endblock %}
+
+{% block form_content %}
+<section id="basic-info-section">
+    <h3 class="section-heading-1">基本情報</h3>
+    <div class="form-email">
+        <label for="email">メールアドレス</label><span class="required">*</span>
+        <input type="email" id="email" name="email" autocomplete="email">
+    </div>
+    <div class="form-password">
+        <label for="password">パスワード</label><span class="required">*</span>
+        <div class="password-wrapper">
+            <button type="button" class="toggle-password" aria-label="パスワードを表示" data-target="password">
+                <svg class="icon-hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M14.9507 14.9487C13.5261 16.0345 11.7916 16.6361 10.0007 16.6654C4.16732 16.6654 0.833984 9.9987 0.833984 9.9987C1.87056 8.06694 3.30826 6.3792 5.05065 5.0487M8.25065 3.53203C8.82426 3.39776 9.41154 3.33065 10.0007 3.33203C15.834 3.33203 19.1673 9.9987 19.1673 9.9987C18.6615 10.945 18.0582 11.836 17.3673 12.657M11.7673 11.7654C11.5384 12.011 11.2624 12.208 10.9558 12.3446C10.6491 12.4813 10.3181 12.5547 9.98239 12.5607C9.64672 12.5666 9.31329 12.5048 9.00199 12.3791C8.6907 12.2534 8.40792 12.0662 8.17052 11.8288C7.93313 11.5914 7.74598 11.3086 7.62024 10.9974C7.4945 10.6861 7.43276 10.3526 7.43868 10.017C7.4446 9.68128 7.51807 9.35024 7.65471 9.04357C7.79135 8.73691 7.98836 8.4609 8.23398 8.23203M0.833984 0.832031L19.1673 19.1654" stroke="#818080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="icon-visible" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M9.99935 4.16797C5.59579 4.16797 3.09179 7.4922 2.12886 9.12176C1.90546 9.49981 1.79377 9.68883 1.80562 9.98368C1.81747 10.2785 1.94773 10.4633 2.20826 10.8328C3.3442 12.4441 6.18741 15.8346 9.99935 15.8346C13.8113 15.8346 16.6545 12.4441 17.7904 10.8328C18.051 10.4633 18.1812 10.2785 18.1931 9.98368C18.2049 9.68883 18.0932 9.49981 17.8698 9.12176C16.9069 7.4922 14.4029 4.16797 9.99935 4.16797Z" stroke="#818080" stroke-width="2"/>
+                    <circle cx="9.99935" cy="10.0013" r="3.33333" fill="#818080"/>
+                </svg>
+            </button>
+        </div>
+        <input type="password" id="password" name="password" autocomplete="new-password">
+    </div>
+    <div class="form-password-confirm">
+        <label for="password-confirm">パスワード(確認)</label><span class="required">*</span>
+        <div class="password-wrapper">
+            <button type="button" class="toggle-password" aria-label="パスワードを表示" data-target="password-confirm">
+                <svg class="icon-hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M14.9507 14.9487C13.5261 16.0345 11.7916 16.6361 10.0007 16.6654C4.16732 16.6654 0.833984 9.9987 0.833984 9.9987C1.87056 8.06694 3.30826 6.3792 5.05065 5.0487M8.25065 3.53203C8.82426 3.39776 9.41154 3.33065 10.0007 3.33203C15.834 3.33203 19.1673 9.9987 19.1673 9.9987C18.6615 10.945 18.0582 11.836 17.3673 12.657M11.7673 11.7654C11.5384 12.011 11.2624 12.208 10.9558 12.3446C10.6491 12.4813 10.3181 12.5547 9.98239 12.5607C9.64672 12.5666 9.31329 12.5048 9.00199 12.3791C8.6907 12.2534 8.40792 12.0662 8.17052 11.8288C7.93313 11.5914 7.74598 11.3086 7.62024 10.9974C7.4945 10.6861 7.43276 10.3526 7.43868 10.017C7.4446 9.68128 7.51807 9.35024 7.65471 9.04357C7.79135 8.73691 7.98836 8.4609 8.23398 8.23203M0.833984 0.832031L19.1673 19.1654" stroke="#818080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg class="icon-visible" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M9.99935 4.16797C5.59579 4.16797 3.09179 7.4922 2.12886 9.12176C1.90546 9.49981 1.79377 9.68883 1.80562 9.98368C1.81747 10.2785 1.94773 10.4633 2.20826 10.8328C3.3442 12.4441 6.18741 15.8346 9.99935 15.8346C13.8113 15.8346 16.6545 12.4441 17.7904 10.8328C18.051 10.4633 18.1812 10.2785 18.1931 9.98368C18.2049 9.68883 18.0932 9.49981 17.8698 9.12176C16.9069 7.4922 14.4029 4.16797 9.99935 4.16797Z" stroke="#818080" stroke-width="2"/>
+                    <circle cx="9.99935" cy="10.0013" r="3.33333" fill="#818080"/>
+                </svg>
+            </button>
+        </div>
+        <input type="password" id="password-confirm" name="password_confirm" autocomplete="new-password">
+    </div>
+</section>
+
+<section id="newsletter-section">
+    <h3 class="section-heading-2">お知らせ登録</h3>
+    <p class="section-description">お得なキャンペーンや最新情報などをメール配信します</p>
+    <label class="checkbox-area" for="newsletter">
+        <input type="checkbox" id="newsletter" name="newsletter" value="1">
+        <span></span>
+        <p class="checkbox-text">シゴデキからお知らせを受け取る</p>
+    </label>
+    <p class="section-note">※お知らせは後から解除できます</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='JavaScript/account-new-account.js') }}"></script>
+{% endblock %}

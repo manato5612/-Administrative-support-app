@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/destyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/opening.css') }}">
+    <title>オープニング | シゴデキ</title>
+</head>
+<body class="opening-page">
+    <main class="opening-main">
+        <div id="items-container">
+            <section class="opening-hero" aria-hidden="true">
+                <div class="opening-hero__bg opening-hero__bg--question is-active"></div>
+                <div class="opening-hero__bg opening-hero__bg--roadmap"></div>
+                <div class="opening-hero__bg opening-hero__bg--pdf"></div>
+                <div id="navi-items" class="opening-navi">
+                    <i class="line active"></i>
+                    <i class="line"></i>
+                    <i class="line"></i>
+                </div>
+            </section>
+
+            <section id="text-area" class="opening-copy">
+                <h3 class="opening-text">
+                    <span class="is-muted">面倒な行政手続き、</span><br>
+                    <span class="is-muted">これからは、</span><br>
+                    <span>質問に答えるだけ</span>
+                </h3>
+                <h3 class="opening-text">
+                    <span>ロードマップ表示で</span><br>
+                    <span class="is-muted">もう迷わない</span><br>
+                    <span class="is-muted">手続きを</span>
+                </h3>
+                <h3 class="opening-text">
+                    <span class="is-muted">書類は</span><br>
+                    <span>自動記入だから</span><br>
+                    <span class="is-muted">そのまま提出するだけ</span>
+                </h3>
+            </section>
+
+            <section id="button-area" class="opening-actions">
+                <form class="opening-form" action="{{ url_for('auth.login') }}" method="get">
+                    <button id="login-button" class="opening-button" type="submit">ログイン</button>
+                </form>
+                <form class="opening-form" action="{{ url_for('account.new_account') }}" method="get">
+                    <button id="create-account-button" class="opening-button" type="submit">アカウント作成</button>
+                </form>
+            </section>
+        </div>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{{ url_for('static', filename='JavaScript/main-opening.js') }}"></script>
+</body>
+</html>

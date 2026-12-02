@@ -1,0 +1,47 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}手続き・申請{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/flow.css') }}">{% endblock %}
+{% block body_class %}screen-base-page flow-page{% endblock %}
+{% block screen_title %}手続き・申請{% endblock %}
+{% block close_url %}{{ url_for('procedure.list_') }}{% endblock %}
+
+{% block progress %}{% endblock %}
+{% block intro_section %}{% endblock %}
+
+{% block form %}
+<section class="flow-main">
+    <section class="flow-intro">
+        <h2 class="flow-intro_title">{% block flow_category_title %}引越し{% endblock %}</h2>
+        <p class="flow-intro_text">
+            下記の流れでカンタン行政手続きを行います。<br>
+            必要な操作を確認してください。
+        </p>
+    </section>
+
+    <section class="flow_chart" aria-label="手続きの流れ">
+        <article class="step step--1">
+            <p class="step_num">STEP1</p>
+            <h3 class="text">いくつかの質問に<br>選択肢から回答してください</h3>
+            <img src="{{ url_for('static', filename='IMAGE/1544162981.png') }}" alt="スマホで回答するイラスト">
+            <p class="explanation">1分程度で完了する質問に回答して<br>必要な手続きを確認しましょう</p>
+        </article>
+
+        <article class="step step--2">
+            <p class="step_num">STEP2</p>
+            <h3 class="text">ロードマップに沿って手続きを進めてください</h3>
+            <img src="{{ url_for('static', filename='IMAGE/1522044391.png') }}" alt="ロードマップで進めるイラスト">
+            <p class="explanation">ロードマップに表示されている<br>必要な手続きを順番に行なってください</p>
+        </article>
+
+        <article class="step step--3">
+            <p class="step_num">STEP3</p>
+            <h3 class="text">手続き完了</h3>
+            <img src="{{ url_for('static', filename='IMAGE/1557190787.png') }}" alt="手続き完了のイラスト">
+            <p class="explanation">手続き内容によっては、<br>手順通りに手続きが完了しない場合があります。<br>詳しくは該当する行政機関まで<br>お問い合わせください。</p>
+        </article>
+    </section>
+</section>
+
+<a href="{{ url_for('main.question', flow_key=flow_key) }}" class="flow-start-button">カンタン行政手続きをする</a>
+{% endblock %}

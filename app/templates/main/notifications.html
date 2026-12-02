@@ -1,0 +1,17 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}お知らせ{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/notifications.css') }}">
+{% endblock %}
+{% block body_class %}screen-base-page notifications-page{% endblock %}
+{% block screen_title %}お知らせ{% endblock %}
+{% block close_url %}{{ notifications_close_url }}{% endblock %}
+{% block back_button %}{% endblock %}
+{% block progress %}{% endblock %}
+{% block intro_section %}{% endblock %}
+
+{% block form %}
+<section class="notifications-main" aria-label="お知らせ一覧">
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+.about-page #items-container {
+  max-width: 393px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.about-main {
+  min-height: calc(100vh - 108px);
+}

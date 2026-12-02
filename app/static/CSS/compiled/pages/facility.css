@@ -1,0 +1,64 @@
+body.facility-page {
+  background: transparent;
+  padding: 0;
+}
+
+.facility-page .home-header {
+  position: relative;
+  z-index: 10;
+  padding: 0 22px;
+}
+
+.facility-page .home-footer {
+  z-index: 10;
+}
+
+#facility-map {
+  position: relative;
+  height: 755px;
+  width: 100%;
+  padding: 0;
+  inset: 0;
+  z-index: 1;
+}
+
+#facility-map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#facility-map > .home-header,
+#facility-map > main,
+#facility-map > .home-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.facility-main__map-fallback {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  left: 18px;
+  z-index: 2;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.facility-main__location {
+  padding: 0 22px;
+  z-index: 3;
+  margin: 0;
+  color: #000;
+  font-family: Inter, 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}

@@ -1,0 +1,9 @@
+.history-page #items-container {
+  max-width: 393px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.history-main {
+  min-height: calc(100vh - 108px);
+}

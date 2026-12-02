@@ -1,0 +1,84 @@
+<!-- heder画面継承↓ -->
+{% extends "honorific/home-screen-base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/list.css') }}">
+{% endblock %}
+
+{% block body_class %}procedure-catalog-page{% endblock %}
+
+{% block content %}
+<main class="procedure-catalog">
+    <div class="procedure-catalog__search">
+        <input
+            class="procedure-catalog__search-input"
+            type="search"
+            id="procedure-catalog-search-input"
+            name="search"
+            placeholder="手続き・申請名を入力"
+            aria-label="手続き・申請名を入力"
+        >
+        <!-- メガネアイコン -->
+        <svg class="procedure-catalog__search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9.16667" cy="9.16667" r="6.66667" stroke="#757575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.75 14.1308L17.9167 18.2975" stroke="#757575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <section class="procedure-catalog__section">
+        <h2 class="procedure-catalog__title">手続き・申請をさがす</h2>
+        <p class="procedure-catalog__subtitle">ライフイベントからさがす</p>
+
+        <div class="procedure-catalog__cards">
+            <a href="{{ url_for('procedure.flow_detail', flow_key='pregnancy-birth') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">妊娠・出産</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/妊娠・出産.png') }}" alt="妊娠・出産">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='childcare') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">子育て</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/子育て.png') }}" alt="子育て">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='education') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">教育</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/教育.png') }}" alt="教育">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='marriage-divorce') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">結婚・離婚</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/結婚・離婚.png') }}" alt="結婚・離婚">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='moving') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">引越し</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/引越し.png') }}" alt="引越し">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='employment-retirement') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">就職・退職</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/就職・退職.png') }}" alt="就職・退職">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='elderly-care') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">高齢者・介護</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/高齢者・介護.png') }}" alt="高齢者・介護">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='bereavement') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">ご不幸</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/ご不幸.png') }}" alt="ご不幸">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='certificates') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">各種証明書</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/各種証明書.png') }}" alt="各種証明書">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='consultation-troubles') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">相談・困りごと</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/相談・困りごと.png') }}" alt="相談・困りごと">
+            </a>
+            <a href="{{ url_for('procedure.flow_detail', flow_key='other') }}" class="procedure-catalog-card">
+                <p class="procedure-catalog-card__title">その他</p>
+                <img class="procedure-catalog-card__image" src="{{ url_for('static', filename='IMAGE/その他.png') }}" alt="その他">
+            </a>
+        </div>
+    </section>
+</main>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='JavaScript/procedure-list.js') }}"></script>
+{% endblock %}

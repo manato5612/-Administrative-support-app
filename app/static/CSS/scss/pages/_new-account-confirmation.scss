@@ -1,0 +1,548 @@
+@import '../abstracts/variables';
+
+.new-account-page,
+.new-account-confirmation-page {
+	background-color: #fff;
+	color: #000;
+}
+
+.new-account-page header,
+.new-account-confirmation-page header{
+    border-bottom: none;
+
+	&::after {
+		content: none;
+	}
+}
+
+.new-account-page #progress-bar,
+.new-account-confirmation-page #progress-bar {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 31px;
+}
+
+.new-account-page #progress-fill-1,
+.new-account-confirmation-page #progress-fill-1 {
+	width: 168px;
+	height: 4px;
+	background: #64E25E;
+}
+
+.new-account-confirmation-page #progress-fill-2 {
+	width: 168px;
+	height: 4px;
+	background: #64E25E;
+}
+
+
+.new-account-page #intro-section,
+.new-account-confirmation-page #intro-section {
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 44px;
+}
+
+.new-account-page #intro-heading,
+.new-account-confirmation-page #intro-heading {
+	// layout
+	display: flex;
+	width: 222px;
+	height: 39px;
+	flex-direction: column;
+	justify-content: center;
+	flex-shrink: 0;
+	// typography
+	color: #000;
+	font-family: Inter;
+	font-size: 18px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 150%; /* 27px */
+}
+
+.new-account-page #intro-illustration,
+.new-account-confirmation-page #intro-illustration {
+	width: 111px;
+	height: 86px;
+	flex-shrink: 0;
+	aspect-ratio: 111/86;
+}
+
+.new-account-page #basic-info-section,
+.new-account-confirmation-page #basic-info-section{
+	input:focus{
+		outline: none;
+		box-shadow: none;
+	}
+	.toggle-password{
+		background: transparent;
+		border: 0;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		.icon-visible{
+			display: none;
+		}
+		&.is-visible{
+			.icon-hidden{
+				display: none;
+			}
+			.icon-visible{
+				display: block;
+			}
+		}
+	}
+	// プレビュー表示用テキスト (input の代替)
+	.preview-value {
+		width: 88%;
+		height: 23px;
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		z-index: 1;
+		color: #000;
+		font-family: Inter;
+		font-size: 16px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 150%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		letter-spacing: 0;
+	}
+	// パスワードマスク表示時はドット間隔を広げる
+	#password-preview,
+	#password-confirm-preview {
+		letter-spacing: 0.15em;
+	}
+
+	.section-heading-1{
+		// layout
+		display: flex;
+		width: 203px;
+		height: 18px;
+		flex-direction: column;
+		justify-content: center;
+		margin-bottom: 47px;
+		// typography
+		color: #000;
+		font-family: Inter;
+		font-size: 16px;
+		font-style: normal;
+		font-weight: 600;
+		line-height: 150%; /* 24px */
+	}
+	.form-email {
+		// layout
+		width: 350px;
+		height: 30px;
+		display: flex;
+		align-items: flex-start;
+		gap: 2px;
+		border-bottom: solid rgba(129, 128, 128, 0.50) 1px;
+		margin-bottom: 45px;
+		position: relative;
+		label{
+			// layout
+			display: flex;
+			width: 115px;
+			height: 20px;
+			justify-content: center;
+			// typography
+			color: #818080;
+			font-family: Inter;
+			font-size: 16px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 24px */
+			position: relative;
+			z-index: 2;
+			transform-origin: left top;
+			will-change: transform;
+			transition: font-size 0.2s ease, transform 0.2s ease;
+		}
+		span{
+			// layout
+			display: flex;
+			width: 26px;
+			height: 20px;
+			justify-content: center;
+			// typography
+			color: #F42727;
+			font-family: Inter;
+			font-size: 14px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 21px */
+			position: relative;
+			z-index: 2;
+			transform-origin: left top;
+			will-change: transform;
+			transition: font-size 0.2s ease, transform 0.2s ease;
+		}
+		input{
+			width: 88%;
+			height: 23px;
+			position: absolute;
+			left: 0;
+			z-index: 1;
+		}
+	}
+	.form-password {
+		// layout
+		width: 350px;
+		height: 30px;
+		display: flex;
+		align-items: flex-start;
+		gap: 2px;
+		border-bottom: solid rgba(129, 128, 128, 0.50) 1px;
+		margin-bottom: 45px;
+		position: relative;
+		label{
+			// layout
+			display: flex;
+			width: 81px;
+			height: 20px;
+			justify-content: center;
+			// typography
+			color: #818080;
+			font-family: Inter;
+			font-size: 16px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 24px */
+			position: relative;
+			z-index: 2;
+			transform-origin: left top;
+			will-change: transform;
+			transition: font-size 0.2s ease, transform 0.2s ease;
+		}
+		span{
+			// layout
+			display: flex;
+			width: 26px;
+			height: 20px;
+			justify-content: center;
+			// typography
+			color: #F42727;
+			font-family: Inter;
+			font-size: 14px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 21px */
+			position: relative;
+			z-index: 2;
+			transform-origin: left top;
+			will-change: transform;
+			transition: font-size 0.2s ease, transform 0.2s ease;
+		}
+		input{
+			width: 88%;
+			height: 23px;
+			position: absolute;
+			left: 0;
+			z-index: 1;
+		}
+		.password-wrapper{
+			// layout
+			width: 20px;
+			height: 20px;
+			position: absolute;
+			right: 9.83px;
+		}
+	}
+	.form-password-confirm {
+		// layout
+		width: 350px;
+		height: 30px;
+		display: flex;
+		align-items: flex-start;
+		gap: 2px;
+		border-bottom: solid rgba(129, 128, 128, 0.50) 1px;
+		margin-bottom: 47px;
+		position: relative;
+		label{
+			// layout
+			display: flex;
+			width: 126px;
+			height: 20px;
+			justify-content: center;
+			// typography
+			color: #818080;
+			font-family: Inter;
+			font-size: 16px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 24px */
+			position: relative;
+			z-index: 2;
+			transform-origin: left top;
+			will-change: transform;
+			transition: font-size 0.2s ease, transform 0.2s ease;
+		}
+		span{
+			// layout
+			display: flex;
+			width: 26px;
+			height: 20px;
+			justify-content: center;
+			// typography
+			color: #F42727;
+			font-family: Inter;
+			font-size: 14px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 21px */
+			position: relative;
+			z-index: 2;
+			transform-origin: left top;
+			will-change: transform;
+			transition: font-size 0.2s ease, transform 0.2s ease;
+		}
+		input{
+			width: 88%;
+			height: 23px;
+			position: absolute;
+			left: 0;
+			z-index: 1;
+		}
+		.password-wrapper{
+			// layout
+			width: 20px;
+			height: 20px;
+			position: absolute;
+			right: 9.83px;
+		}
+	}
+
+	.form-email label,
+	.form-password label,
+	.form-password-confirm label {
+		width: auto;
+		flex: 0 0 auto;
+		justify-content: flex-start;
+		text-align: left;
+	}
+
+	.form-email span,
+	.form-password span,
+	.form-password-confirm span {
+		width: auto;
+		flex: 0 0 auto;
+		justify-content: flex-start;
+		text-align: left;
+	}
+
+	.form-email.is-filled,
+	.form-password.is-filled,
+	.form-password-confirm.is-filled{
+		label{
+			font-size: 12px;
+			line-height: 150%; /* 18px */
+			transform: translateY(-10px);
+		}
+		span{
+			font-size: 12px;
+			transform: translateY(-10px);
+		}
+		input{
+			bottom: 0;
+			color: #000;
+			font-family: Inter;
+			font-size: 16px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 24px */
+		}
+		// プレビュー: is-filled と同じく label を上に移動した状態を維持
+		.preview-value {
+			bottom: 0;
+		}
+	}
+	.form-email.is-filled{
+		input, .preview-value {
+			width: 100%;
+			color: #000;
+			font-family: Inter;
+			font-size: 16px;
+			font-style: normal;
+			font-weight: 400;
+			line-height: 150%; /* 24px */
+		}
+	}
+}
+
+// ニュースレスト確認表示
+.new-account-confirmation-page #newsletter-section {
+	.newsletter-preview-value {
+		color: #000;
+		font-family: Inter;
+		font-size: 13px;
+		font-weight: 400;
+		line-height: 150%;
+		margin-bottom: 62px;
+	}
+}
+
+
+
+
+.new-account-page .section-heading-2,
+.new-account-confirmation-page .section-heading-2{
+	// layout
+	display: flex;
+	width: 213px;
+	height: 18px;
+	flex-direction: column;
+	justify-content: center;
+	margin-bottom: 14px;
+	// typography
+	color: #000;
+	font-family: Inter;
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 150%; /* 24px */
+}
+
+.new-account-page .section-description,
+.new-account-confirmation-page .section-description{
+	// layout
+	width: 350px;
+	height: 14px;
+	margin-bottom: 24px;
+	// typography
+	color: #7E7E7E;
+	font-family: Inter;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 120%; /* 14.4px */
+}
+
+.new-account-page .checkbox-area,
+.new-account-confirmation-page .checkbox-area{
+	// layout
+	display: flex;
+	width: 295px;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 2px;
+	cursor: pointer;
+	#newsletter{
+		// layout
+		display: none;
+	}
+	span{
+		// layout
+		width: 17px;
+		height: 17px;
+		// typography
+		border-radius: 50%;
+		border: solid #B5B5B5 1px;
+	}
+	.checkbox-text{
+		// layout
+		display: flex;
+		width: 270px;
+		height: 22px;
+		flex-direction: column;
+		justify-content: center;
+		flex-shrink: 0;
+		// typography
+		color: #000;
+		font-family: Inter;
+		font-size: 13px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 150%; /* 19.5px */
+	}
+}
+
+.new-account-page .checkbox-area input:checked + span,
+.new-account-confirmation-page .checkbox-area input:checked + span {
+	border: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17' fill='none'%3E%3Ccircle cx='8.5' cy='8.5' r='8' fill='white' stroke='%2364E25E'/%3E%3Ccircle cx='8.5' cy='8.5' r='5.5' fill='%2364E25E'/%3E%3C/svg%3E");
+	background-size: 17px 17px;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+
+.new-account-page .section-note,
+.new-account-confirmation-page .section-note{
+	// layout
+	width: 277px;
+	height: 19px;
+	margin-bottom: 62px;
+	// typography
+	color: #B5B5B5;
+	font-family: Inter;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 150%; /* 16.5px */
+	letter-spacing: 0.55px;
+}
+
+.new-account-page #button-area,
+.new-account-confirmation-page #button-area {
+	button{
+		// layout
+		position: absolute;
+		bottom: 50px;
+		display: flex;
+		width: 350px;
+		height: 60px;
+		padding: 8px 110px;
+		justify-content: center;
+		align-items: center;
+		gap: 10px;
+		// typography
+		border-radius: 5px;
+		background: #D4D4D4;
+		color: #FFF;
+		border: none;
+		cursor: not-allowed;
+		text-align: center;
+		font-family: Inter;
+		font-size: 16px;
+		font-style: normal;
+		font-weight: 600;
+		line-height: 100%; /* 16px */
+
+		&.is-enabled{
+			background: #64E25E;
+			cursor: pointer;
+		}
+	}
+}
+
+
+@media (max-width: $breakpoint-sm) {
+
+	#intro-section {
+		flex-direction: row; // スマホでも横並びを維持
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	#intro-illustration {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	#intro-illustration img {
+		max-width: 100px;
+		width: 100px;
+	}
+}

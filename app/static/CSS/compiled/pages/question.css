@@ -1,0 +1,264 @@
+body.question-page {
+  padding-bottom: 0;
+  min-height: 100vh;
+}
+
+body.question-page #intro-section {
+  margin: 44px 0 50px;
+  display: inline-flex;
+  height: 103px;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+body.question-page #intro-section > .container {
+  display: flex;
+  width: 222px;
+  height: 103px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+body.question-page #intro-heading {
+  display: flex;
+  width: 222px;
+  height: 27px;
+  flex-direction: column;
+  justify-content: center;
+  color: #000;
+  font-family: Inter;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  /* 18px */
+}
+
+body.question-page #intro-discription {
+  width: 222px;
+  height: 67px;
+  color: #7E7E7E;
+  font-family: Inter;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  /* 14.4px */
+}
+
+body.question-page #intro-illustration {
+  width: 111px;
+  height: 86px;
+  aspect-ratio: 111/86;
+}
+
+.question-card {
+  margin: 0 auto;
+  width: 350px;
+  height: 394px;
+  border-radius: 10px;
+  background: #FFF;
+  border: 3px solid #f1f1f1;
+  padding: 31px;
+}
+
+.question-card__number {
+  margin: 0 auto;
+  display: flex;
+  width: 57px;
+  height: 17px;
+  flex-direction: column;
+  justify-content: center;
+  color: #64E25E;
+  text-align: center;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 170%;
+  /* 25.5px */
+}
+
+.question-card__title {
+  margin: 8px auto 0;
+  width: 203px;
+  height: 36px;
+  color: #000;
+  text-align: center;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  /* 22.5px */
+}
+
+.question-card__answer-options {
+  margin: 27px auto 91px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 10px;
+  align-items: stretch;
+  width: 275px;
+  height: auto;
+}
+
+.question-card__answer-options .question-card__answer-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 29px;
+  padding: 5px 15px;
+  border: 1px solid #E7E7E7;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 170%;
+  /* 18.7px */
+  font-family: Inter;
+  font-style: normal;
+  color: #000;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+
+.question-card__answer-options .question-card__answer-option.is-selected {
+  background: #64e25e;
+  border-color: #e7e7e7;
+  color: #fff;
+}
+
+.question-card__answer-options .question-card__answer-input {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e7e7e7;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 13px;
+  font-family: Inter, sans-serif;
+  color: #000;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.question-card__answer-options .question-card__answer-input:focus {
+  border-color: #64e25e;
+}
+
+.question-card__answer-options .question-card__answer-select {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e7e7e7;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 13px;
+  font-family: Inter, sans-serif;
+  color: #000;
+  outline: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  appearance: auto;
+}
+
+.question-card__answer-options .question-card__answer-select:focus {
+  border-color: #64e25e;
+}
+
+.question-card__answer-options .wareki-picker {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.question-card__answer-options .wareki-picker select {
+  padding: 8px 6px;
+  border: 1px solid #e7e7e7;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 13px;
+  font-family: Inter, sans-serif;
+  color: #000;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.question-card__answer-options .wareki-picker select:focus {
+  border-color: #64e25e;
+}
+
+.question-card__answer-options .wareki-picker .wareki-era {
+  width: 72px;
+}
+
+.question-card__answer-options .wareki-picker .wareki-year {
+  width: 60px;
+}
+
+.question-card__answer-options .wareki-picker .wareki-month {
+  width: 54px;
+}
+
+.question-card__answer-options .wareki-picker .wareki-day {
+  width: 54px;
+}
+
+.question-card__answer-options .wareki-picker .wareki-label {
+  font-size: 13px;
+  color: #000;
+}
+
+.question-card__hint {
+  margin: 0 auto 13px;
+  display: flex;
+  width: 204px;
+  height: 20px;
+  flex-direction: column;
+  justify-content: center;
+  color: #7E7E7E;
+  text-align: center;
+  font-family: Inter;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%;
+  /* 18.7px */
+}
+
+.question-card__next-button {
+  margin: 0 auto;
+  display: flex;
+  width: 288px;
+  height: 50px;
+  padding: 8px 110px;
+  border-radius: 10px;
+  background: #64E25E;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #FFF;
+  text-align: center;
+  font-family: Inter;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  /* 13px */
+}
+
+.question-card__next-button.is-inactive {
+  background: #B5B5B5;
+}

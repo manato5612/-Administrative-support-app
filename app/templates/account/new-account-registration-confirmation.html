@@ -1,0 +1,218 @@
+{% extends 'honorific/screen-base.html' %}
+
+{% block title %}登録情報確認{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/compiled/pages/new-account-registration-confirmation.css') }}">
+{% endblock %}
+{% block body_class %}screen-base-page personal-info-page id-verification-page{% endblock %}
+{% block screen_title %}登録情報確認{% endblock %}
+{% block form_id %}new-account-registration-confirmation-form{% endblock %}
+{% block form_action %}{{ url_for('account.new_account_registration_confirmation') }}{% endblock %}
+{% block form_method %}post{% endblock %}
+{% block intro_heading %}登録する情報に誤りがないか確認してください{% endblock %}
+{% block intro_illustration %}
+<img src="{{ url_for('static', filename='IMAGE/1544077817.png') }}" alt="確認案内イラスト">
+{% endblock %}
+{% block alert_description %}{{ error if error else '入力内容を確認してください。' }}{% endblock %}
+
+{% block progress %}
+            <div id="progress-bar">
+                <div id="progress-fill-1"></div>
+                <div id="progress-fill-2"></div>
+                <div id="progress-fill-3"></div>
+            </div>
+{% endblock %}
+
+{% block form_content %}
+<section id="narc-basic-info-section">
+    <h3 class="narc-section-heading">手続き者氏名</h3>
+    <div class="narc-form-group-container">
+        <div class="narc-form-group-item">
+            <label for="last-name">姓</label><span class="narc-required">*</span>
+            <input type="text" id="last-name" name="last_name" autocomplete="family-name" value="{{ personal_data.last_name }}">
+        </div>
+        <div class="narc-form-group-item">
+            <label for="first-name">名</label><span class="narc-required">*</span>
+            <input type="text" id="first-name" name="first_name" autocomplete="given-name" value="{{ personal_data.first_name }}">
+        </div>
+    </div>
+    <div class="narc-form-group-container">
+        <div class="narc-form-group-item">
+            <label for="last-name-kana">セイ</label><span class="narc-required">*</span>
+            <input type="text" id="last-name-kana" name="last_name_kana" autocomplete="family-name" value="{{ personal_data.last_name_kana }}">
+        </div>
+        <div class="narc-form-group-item">
+            <label for="first-name-kana">メイ</label><span class="narc-required">*</span>
+            <input type="text" id="first-name-kana" name="first_name_kana" autocomplete="given-name" value="{{ personal_data.first_name_kana }}">
+        </div>
+    </div>
+    <div class="narc-form-group-item">
+        <label for="phone-number">電話番号(例：08012345678)</label><span class="narc-required">*</span>
+        <input type="tel" id="phone-number" name="phone_number" autocomplete="tel" value="{{ personal_data.phone_number }}" minlength="10" maxlength="11" inputmode="numeric" pattern="[0-9]*" title="10桁または11桁の数字で入力してください">
+    </div>
+    <div class="narc-form-group-item">
+        <label for="birth-date">生年月日(例：20200101)</label><span class="narc-required">*</span>
+        <input type="text" id="birth-date" name="birth_date" autocomplete="bday" value="{{ personal_data.birth_date }}" minlength="8" maxlength="8" inputmode="numeric" pattern="[0-9]*" title="8桁の数字で入力してください">
+    </div>
+    <div class="narc-form-group-item">
+        <label for="gender">性別</label><span class="narc-required">*</span>
+        <select name="gender" id="gender">
+            <option value=""></option>
+            <option value="男" {% if personal_data.gender == '男' %}selected{% endif %}>男性</option>
+            <option value="女" {% if personal_data.gender == '女' %}selected{% endif %}>女性</option>
+        </select>
+    </div>
+    <div class="narc-form-group-container">
+        <div class="narc-form-group-item" id="narc-postal-code-group">
+            <label for="postal-code">郵便番号(例：5300001)</label><span class="narc-required">*</span>
+            <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code" value="{{ personal_data.postal_code }}" minlength="7" maxlength="7" inputmode="numeric" pattern="[0-9]*" title="7桁の数字で入力してください">
+        </div>
+        <div class="narc-postal-search-container">
+            <button type="button" id="narc-postal-search-btn">検索</button>
+        </div>
+    </div>
+    <div class="narc-form-group-item">
+        <label for="prefecture">都道府県</label><span class="narc-required">*</span>
+        <select name="prefecture" id="prefecture">
+            <option value=""></option>
+            <option value="北海道" {% if personal_data.prefecture == '北海道' %}selected{% endif %}>北海道</option>
+            <option value="青森県" {% if personal_data.prefecture == '青森県' %}selected{% endif %}>青森県</option>
+            <option value="岩手県" {% if personal_data.prefecture == '岩手県' %}selected{% endif %}>岩手県</option>
+            <option value="宮城県" {% if personal_data.prefecture == '宮城県' %}selected{% endif %}>宮城県</option>
+            <option value="秋田県" {% if personal_data.prefecture == '秋田県' %}selected{% endif %}>秋田県</option>
+            <option value="山形県" {% if personal_data.prefecture == '山形県' %}selected{% endif %}>山形県</option>
+            <option value="福島県" {% if personal_data.prefecture == '福島県' %}selected{% endif %}>福島県</option>
+            <option value="茨城県" {% if personal_data.prefecture == '茨城県' %}selected{% endif %}>茨城県</option>
+            <option value="栃木県" {% if personal_data.prefecture == '栃木県' %}selected{% endif %}>栃木県</option>
+            <option value="群馬県" {% if personal_data.prefecture == '群馬県' %}selected{% endif %}>群馬県</option>
+            <option value="埼玉県" {% if personal_data.prefecture == '埼玉県' %}selected{% endif %}>埼玉県</option>
+            <option value="千葉県" {% if personal_data.prefecture == '千葉県' %}selected{% endif %}>千葉県</option>
+            <option value="東京都" {% if personal_data.prefecture == '東京都' %}selected{% endif %}>東京都</option>
+            <option value="神奈川県" {% if personal_data.prefecture == '神奈川県' %}selected{% endif %}>神奈川県</option>
+            <option value="新潟県" {% if personal_data.prefecture == '新潟県' %}selected{% endif %}>新潟県</option>
+            <option value="富山県" {% if personal_data.prefecture == '富山県' %}selected{% endif %}>富山県</option>
+            <option value="石川県" {% if personal_data.prefecture == '石川県' %}selected{% endif %}>石川県</option>
+            <option value="福井県" {% if personal_data.prefecture == '福井県' %}selected{% endif %}>福井県</option>
+            <option value="山梨県" {% if personal_data.prefecture == '山梨県' %}selected{% endif %}>山梨県</option>
+            <option value="長野県" {% if personal_data.prefecture == '長野県' %}selected{% endif %}>長野県</option>
+            <option value="岐阜県" {% if personal_data.prefecture == '岐阜県' %}selected{% endif %}>岐阜県</option>
+            <option value="静岡県" {% if personal_data.prefecture == '静岡県' %}selected{% endif %}>静岡県</option>
+            <option value="愛知県" {% if personal_data.prefecture == '愛知県' %}selected{% endif %}>愛知県</option>
+            <option value="三重県" {% if personal_data.prefecture == '三重県' %}selected{% endif %}>三重県</option>
+            <option value="滋賀県" {% if personal_data.prefecture == '滋賀県' %}selected{% endif %}>滋賀県</option>
+            <option value="京都府" {% if personal_data.prefecture == '京都府' %}selected{% endif %}>京都府</option>
+            <option value="大阪府" {% if personal_data.prefecture == '大阪府' %}selected{% endif %}>大阪府</option>
+            <option value="兵庫県" {% if personal_data.prefecture == '兵庫県' %}selected{% endif %}>兵庫県</option>
+            <option value="奈良県" {% if personal_data.prefecture == '奈良県' %}selected{% endif %}>奈良県</option>
+            <option value="和歌山県" {% if personal_data.prefecture == '和歌山県' %}selected{% endif %}>和歌山県</option>
+            <option value="鳥取県" {% if personal_data.prefecture == '鳥取県' %}selected{% endif %}>鳥取県</option>
+            <option value="島根県" {% if personal_data.prefecture == '島根県' %}selected{% endif %}>島根県</option>
+            <option value="岡山県" {% if personal_data.prefecture == '岡山県' %}selected{% endif %}>岡山県</option>
+            <option value="広島県" {% if personal_data.prefecture == '広島県' %}selected{% endif %}>広島県</option>
+            <option value="山口県" {% if personal_data.prefecture == '山口県' %}selected{% endif %}>山口県</option>
+            <option value="徳島県" {% if personal_data.prefecture == '徳島県' %}selected{% endif %}>徳島県</option>
+            <option value="香川県" {% if personal_data.prefecture == '香川県' %}selected{% endif %}>香川県</option>
+            <option value="愛媛県" {% if personal_data.prefecture == '愛媛県' %}selected{% endif %}>愛媛県</option>
+            <option value="高知県" {% if personal_data.prefecture == '高知県' %}selected{% endif %}>高知県</option>
+            <option value="福岡県" {% if personal_data.prefecture == '福岡県' %}selected{% endif %}>福岡県</option>
+            <option value="佐賀県" {% if personal_data.prefecture == '佐賀県' %}selected{% endif %}>佐賀県</option>
+            <option value="長崎県" {% if personal_data.prefecture == '長崎県' %}selected{% endif %}>長崎県</option>
+            <option value="熊本県" {% if personal_data.prefecture == '熊本県' %}selected{% endif %}>熊本県</option>
+            <option value="大分県" {% if personal_data.prefecture == '大分県' %}selected{% endif %}>大分県</option>
+            <option value="宮崎県" {% if personal_data.prefecture == '宮崎県' %}selected{% endif %}>宮崎県</option>
+            <option value="鹿児島県" {% if personal_data.prefecture == '鹿児島県' %}selected{% endif %}>鹿児島県</option>
+            <option value="沖縄県" {% if personal_data.prefecture == '沖縄県' %}selected{% endif %}>沖縄県</option>
+        </select>
+    </div>
+    <div class="narc-form-group-item">
+        <label for="address-line">市区町村以降を入力</label><span class="narc-required">*</span>
+        <input type="text" id="address-line" name="address_line" autocomplete="street-address" value="{{ personal_data.address_line }}">
+    </div>
+</section>
+
+<fieldset class="narc-document-types">
+    <legend class="sr-only">本人確認書類の種類</legend>
+    <label><input type="radio" name="doc_type" value="license" data-front-src="{{ url_for('static', filename='IMAGE/運転免許証(表面).png') }}" data-back-src="{{ url_for('static', filename='IMAGE/運転免許証(裏面).png') }}" {% if doc_type == 'license' %}checked{% endif %} disabled>運転免許証</label>
+    <label><input type="radio" name="doc_type" value="record" data-front-src="{{ url_for('static', filename='IMAGE/運転経歴証明書(表面).png') }}" data-back-src="{{ url_for('static', filename='IMAGE/運転経歴証明書(裏面).png') }}" {% if doc_type == 'record' %}checked{% endif %} disabled>運転経歴証明書</label>
+    <label><input type="radio" name="doc_type" value="passport" data-front-src="{{ url_for('static', filename='IMAGE/パスポート.png') }}" {% if doc_type == 'passport' %}checked{% endif %} disabled>パスポート</label>
+    <label><input type="radio" name="doc_type" value="mynumber" data-front-src="{{ url_for('static', filename='IMAGE/マイナンバーカード.png') }}" {% if doc_type == 'mynumber' %}checked{% endif %} disabled>マイナンバーカード</label>
+    <label><input type="radio" name="doc_type" value="residence" data-front-src="{{ url_for('static', filename='IMAGE/在留カード(表面).png') }}" data-back-src="{{ url_for('static', filename='IMAGE/在留カード(裏面).png') }}" {% if doc_type == 'residence' %}checked{% endif %} disabled>在留カード</label>
+</fieldset>
+
+<h3 class="narc-doc-section-title">{{ doc_type_label }}</h3>
+
+<section class="narc-upload-card">
+    <img
+        id="narc-front-sample-image"
+        src="{{ url_for('static', filename='IMAGE/運転免許証(表面).png') }}"
+        alt="本人確認書類の表面見本"
+    >
+    <input
+        id="narc-front-file"
+        class="narc-upload-card__file"
+        type="file"
+        name="front_image"
+        accept="image/*"
+        capture="environment"
+    >
+    <label for="narc-front-file" class="narc-upload-card__file-trigger">＋ 表面を登録する</label>
+</section>
+<section class="narc-uploaded-card" id="narc-front-uploaded-card" hidden>
+    <img id="narc-front-uploaded-image" src="" alt="アップロードした表面画像">
+    <button type="button" class="narc-uploaded-card__cancel" data-target-input="narc-front-file" aria-label="表面画像を取り消し">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+            <circle cx="12.5" cy="12.5" r="12.5" fill="#7E7E7E"/>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+            <path d="M14.25 4.75L4.75 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.75 4.75L14.25 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+</section>
+
+<section class="narc-upload-card">
+    <img
+        id="narc-back-sample-image"
+        src="{{ url_for('static', filename='IMAGE/運転免許証(裏面).png') }}"
+        alt="本人確認書類の裏面見本"
+    >
+    <input
+        id="narc-back-file"
+        class="narc-upload-card__file"
+        type="file"
+        name="back_image"
+        accept="image/*"
+        capture="environment"
+    >
+    <label for="narc-back-file" class="narc-upload-card__file-trigger">＋ 裏面を登録する</label>
+</section>
+<section class="narc-uploaded-card" id="narc-back-uploaded-card" hidden>
+    <img id="narc-back-uploaded-image" src="" alt="アップロードした裏面画像">
+    <button type="button" class="narc-uploaded-card__cancel" data-target-input="narc-back-file" aria-label="裏面画像を取り消し">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+            <circle cx="12.5" cy="12.5" r="12.5" fill="#7E7E7E"/>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+            <path d="M14.25 4.75L4.75 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.75 4.75L14.25 14.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+</section>
+{% endblock %}
+
+{% block submit_button %}
+<button id="narc-submit-btn" class="personal-next-btn" type="submit">決定</button>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='JavaScript/account-new-account-registration-confirmation.js') }}"></script>
+{% if error %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var alertArea = document.getElementById('alert-area');
+        if (alertArea) { alertArea.classList.add('is-open'); }
+    });
+</script>
+{% endif %}
+{% endblock %}
